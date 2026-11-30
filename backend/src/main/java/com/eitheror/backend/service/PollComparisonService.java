@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.net.http.HttpClient;
 import java.util.List;
@@ -24,6 +25,8 @@ public class PollComparisonService {
 
     private final PollService pollService;
     private final TourService tourService;
+    @Value("${ai.service.url:http://127.0.0.1:8000}")
+    private String aiServiceUrl;
     private final RestClient restClient = RestClient.builder()
             .requestFactory(new JdkClientHttpRequestFactory(
                     HttpClient.newBuilder()
@@ -58,7 +61,7 @@ public class PollComparisonService {
 
         try {
             return restClient.post()
-                    .uri("http://127.0.0.1:8000/compare")
+                    .uri(aiServiceUrl + "/compare")
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(body)
                     .retrieve()

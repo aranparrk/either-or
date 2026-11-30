@@ -8,12 +8,13 @@ import com.eitheror.backend.entity.Member;
 import com.eitheror.backend.service.SocialAuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -24,10 +25,18 @@ import java.util.UUID;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
 
     private final SocialAuthService socialAuthService;
+    private final String frontendUrl;
+
+    public OAuth2LoginSuccessHandler(
+            SocialAuthService socialAuthService,
+            @Value("${app.frontend-url:http://localhost:5173}") String frontendUrl
+    ) {
+        this.socialAuthService = socialAuthService;
+        this.frontendUrl = frontendUrl;
+    }
 
     @Override
     public void onAuthenticationSuccess(
@@ -79,6 +88,7 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         // 임시 테스트 응답 (회원가입/JWT 연결 전)
         response.setContentType("text/plain;charset=UTF-8");
 
+        var redirect = UriComponentsBuilder.fromUriString(frontendUrl).pathSegment("oauth");
         if (exists) {
             String code = UUID.randomUUID().toString();
 
@@ -96,12 +106,11 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
             // 이전 회원가입 대기 정보가 남아 있으면 제거
             request.getSession().removeAttribute("PENDING_SOCIAL_SIGNUP");
 
-            response.sendRedirect(
-                    "http://localhost:5173/oauth/callback?code=" + code
-            );
+            redirect.pathSegment("callback").queryParam("code", code);
         } else {
             // 신규 회원이면 React 프로필 선택 화면으로 이동
-            response.sendRedirect("http://localhost:5173/oauth/signup");
+            redirect.pathSegment("signup");
         }
+        response.sendRedirect(redirect.build().toUriString());
     }
 }
