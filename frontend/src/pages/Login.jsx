@@ -74,12 +74,12 @@ const Login = () => {
 
   const kakaoLogin = () => {
     rememberSocialLoginReturn(state);
-    window.location.href = "http://localhost:8080/oauth2/authorization/kakao";
+    window.location.href = "/oauth2/authorization/kakao";
   };
 
   const googleLogin = () => {
     rememberSocialLoginReturn(state);
-    window.location.href = "http://localhost:8080/oauth2/authorization/google";
+    window.location.href = "/oauth2/authorization/google";
   };
 
   const onSubmit = async (e) => {

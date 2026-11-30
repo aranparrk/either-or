@@ -14,7 +14,7 @@ out/
 
 # 환경변수 및 개인 설정
 .env
-.env.*
+.env.ai
 application-local.properties
 application-local.yml
 .DS_Store
