@@ -49,7 +49,7 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         OAuth2AuthenticationToken oauthToken =
                 (OAuth2AuthenticationToken) authentication;
 
-        // 2. 로그인 제공자 확인 (KAKAO 또는 GOOGLE)
+        // 2. 로그인 제공자 확인
         SocialProvider provider = SocialProvider.valueOf(
                 oauthToken.getAuthorizedClientRegistrationId()
                         .toUpperCase(Locale.ROOT)

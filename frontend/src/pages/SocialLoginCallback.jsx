@@ -42,7 +42,7 @@ const SocialLoginCallback = () => {
 
         if (!response.ok) {
           throw new Error(
-            "로그인에 실패했습니다. 카카오 로그인을 다시 진행해 주세요."
+            "로그인에 실패했습니다. 소셜 로그인을 다시 진행해 주세요."
           );
         }
 

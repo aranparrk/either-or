@@ -1,17 +1,30 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import TravelAuthLayout, { AuthDivider } from "../components/common/TravelAuthLayout.jsx";
+import TravelAuthLayout, {
+  AuthDivider,
+} from "../components/common/TravelAuthLayout.jsx";
 import AxiosApi from "../api/AxiosApi.jsx";
 import Button from "../components/common/Button.jsx";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import Input from "../components/common/Input.jsx";
 import NicknameField from "../components/signup/NicknameField.jsx";
-import { SignupForm, Title, Label, Field, Message } from "../components/signup/signupStyles.js";
-import { useSignupField, useNicknameField, availabilityMessage } from "../hooks/useSignupField.js";
+import {
+  SignupForm,
+  Title,
+  Label,
+  Field,
+  Message,
+} from "../components/signup/signupStyles.js";
+import {
+  useSignupField,
+  useNicknameField,
+  availabilityMessage,
+} from "../hooks/useSignupField.js";
 import ProfileChoice from "../components/common/ProfileChoice.jsx";
 import GoogleButton from "../components/common/GoogleButton.jsx";
 import KakaoButton from "../components/common/KakaoButton.jsx";
+import NaverButton from "../components/common/NaverButton.jsx";
 import { rememberSocialLoginReturn } from "../util/auth.jsx";
 
 // 이메일 형식 검증
@@ -52,7 +65,8 @@ const LoginLink = styled(Link)`
 const SignUp = () => {
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [inputEmail, setInputEmail, emailStatus] = useSignupField(
-    AxiosApi.memberExist, (email) => EMAIL_REGEX.test(email),
+    AxiosApi.memberExist,
+    (email) => EMAIL_REGEX.test(email)
   );
   const nickname = useNicknameField();
   const [inputPwd, setInputPwd] = useState("");
@@ -76,9 +90,16 @@ const SignUp = () => {
 
   const isEmailOk = emailStatus === "available";
   const isNicknameOk = nickname.status === "available";
-  const isAllValid = isEmailOk && isNicknameOk && isPwd && isPwdConfirm && isProfileId;
-  const emailMessage = inputEmail && !isEmail ? "이메일 형식이 올바르지 않습니다."
-    : availabilityMessage(emailStatus, "사용 가능한 이메일입니다.", "이미 가입된 이메일입니다.");
+  const isAllValid =
+    isEmailOk && isNicknameOk && isPwd && isPwdConfirm && isProfileId;
+  const emailMessage =
+    inputEmail && !isEmail
+      ? "이메일 형식이 올바르지 않습니다."
+      : availabilityMessage(
+          emailStatus,
+          "사용 가능한 이메일입니다.",
+          "이미 가입된 이메일입니다."
+        );
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -87,7 +108,12 @@ const SignUp = () => {
     setIsSubmitting(true);
     setSignupError("");
     try {
-      const response = await AxiosApi.memberSignup(inputEmail, inputPwd, inputProfileId, nickname.value.trim());
+      const response = await AxiosApi.memberSignup(
+        inputEmail,
+        inputPwd,
+        inputProfileId,
+        nickname.value.trim()
+      );
       if (response.data === true) {
         nav("/login", { replace: true, state });
       } else {
@@ -114,6 +140,11 @@ const SignUp = () => {
     window.location.href = "/oauth2/authorization/google";
   };
 
+  const naverSignUp = () => {
+    rememberSocialLoginReturn(state);
+    window.location.href = "/oauth2/authorization/naver";
+  };
+
   return (
     <TravelAuthLayout>
       <SignupForm onSubmit={onSubmit}>
@@ -121,7 +152,6 @@ const SignUp = () => {
 
         {showEmailForm ? (
           <>
-
             <Label htmlFor="signup-email">이메일</Label>
             <Field>
               <Input
@@ -142,7 +172,11 @@ const SignUp = () => {
               </Message>
             </Field>
 
-            <NicknameField id="signup-nickname" field={nickname} disabled={isSubmitting} />
+            <NicknameField
+              id="signup-nickname"
+              field={nickname}
+              disabled={isSubmitting}
+            />
 
             <Label>비밀번호</Label>
             <Field>
@@ -177,39 +211,50 @@ const SignUp = () => {
             </Field>
 
             <Label>프로필</Label>
-            <ProfileChoice onSelect={selectProfile} selectedId={inputProfileId} />
+            <ProfileChoice
+              onSelect={selectProfile}
+              selectedId={inputProfileId}
+            />
 
             <FormFeedback>{signupError}</FormFeedback>
             <Button type="submit" enabled={isAllValid && !isSubmitting}>
               {isSubmitting ? "가입 중…" : "가입하기"}
             </Button>
 
-            <BackButton type="button" disabled={isSubmitting} onClick={() => {
-              setSignupError("");
-              setShowEmailForm(false);
-            }}>
+            <BackButton
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => {
+                setSignupError("");
+                setShowEmailForm(false);
+              }}
+            >
               ← 가입 방식 다시 선택
             </BackButton>
           </>
         ) : (
           <>
-            <KakaoButton onClick={kakaoSignUp}>
-              카카오로 회원가입
-            </KakaoButton>
+            <KakaoButton onClick={kakaoSignUp}>카카오 회원가입</KakaoButton>
 
-            <GoogleButton onClick={googleSignUp}>
-              구글로 회원가입
-            </GoogleButton>
+            <GoogleButton onClick={googleSignUp}>구글 회원가입</GoogleButton>
+
+            <NaverButton onClick={naverSignUp}>네이버 회원가입</NaverButton>
 
             <AuthDivider />
 
-            <Button type="button" enabled onClick={() => setShowEmailForm(true)}>
+            <Button
+              type="button"
+              enabled
+              onClick={() => setShowEmailForm(true)}
+            >
               이메일로 가입하기
             </Button>
           </>
         )}
 
-        <LoginLink to="/login" state={state}>이미 계정이 있나요? 로그인</LoginLink>
+        <LoginLink to="/login" state={state}>
+          이미 계정이 있나요? 로그인
+        </LoginLink>
       </SignupForm>
     </TravelAuthLayout>
   );

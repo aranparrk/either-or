@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import TravelAuthLayout, { AuthDivider } from "../components/common/TravelAuthLayout.jsx";
+import TravelAuthLayout, {
+  AuthDivider,
+} from "../components/common/TravelAuthLayout.jsx";
 import Button from "../components/common/Button";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import Input from "../components/common/Input";
 import AxiosApi from "../api/AxiosApi";
-import { redirectAfterLogin, rememberSocialLoginReturn, saveLogin } from "../util/auth";
+import {
+  redirectAfterLogin,
+  rememberSocialLoginReturn,
+  saveLogin,
+} from "../util/auth";
 import GoogleButton from "../components/common/GoogleButton.jsx";
 import KakaoButton from "../components/common/KakaoButton.jsx";
+import NaverButton from "../components/common/NaverButton.jsx";
 
 const Form2 = styled.form`
   width: 100%;
@@ -60,7 +67,6 @@ const SignUpLink = styled(Link)`
   }
 `;
 
-
 const Login = () => {
   const [inputEmail, setInputEmail] = useState("");
   const [inputPwd, setInputPwd] = useState("");
@@ -80,6 +86,11 @@ const Login = () => {
   const googleLogin = () => {
     rememberSocialLoginReturn(state);
     window.location.href = "/oauth2/authorization/google";
+  };
+
+  const naverLogin = () => {
+    rememberSocialLoginReturn(state);
+    window.location.href = "/oauth2/authorization/naver";
   };
 
   const onSubmit = async (e) => {
@@ -108,7 +119,9 @@ const Login = () => {
       if (error.response?.status === 401) {
         setLoginError("이메일 또는 비밀번호가 올바르지 않습니다.");
       } else {
-        setLoginError("로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+        setLoginError(
+          "로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -146,12 +159,17 @@ const Login = () => {
         </Button>
         <AuthDivider />
         <KakaoButton disabled={isSubmitting} onClick={kakaoLogin}>
-          카카오로 로그인
+          카카오 로그인
         </KakaoButton>
         <GoogleButton disabled={isSubmitting} onClick={googleLogin}>
-          구글로 로그인
+          구글 로그인
         </GoogleButton>
-        <SignUpLink to="/signup" state={state}>회원가입으로 이동</SignUpLink>
+        <NaverButton disabled={isSubmitting} onClick={naverLogin}>
+          네이버 로그인
+        </NaverButton>
+        <SignUpLink to="/signup" state={state}>
+          회원가입으로 이동
+        </SignUpLink>
       </Form2>
     </TravelAuthLayout>
   );
