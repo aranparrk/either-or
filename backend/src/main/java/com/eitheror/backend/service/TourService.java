@@ -5,6 +5,7 @@ import com.eitheror.backend.dto.TourResDto;
 import tools.jackson.databind.JsonNode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClientException;
@@ -12,9 +13,11 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -26,23 +29,41 @@ public class TourService {
     private static final String DETAIL_URL =
             "https://apis.data.go.kr/B551011/KorService2/detailCommon2";
     private static final String TOURIST_SPOT_TYPE = "12";
+    private static final Set<String> TRAVEL_ACTIVITY_TYPES = Set.of(TOURIST_SPOT_TYPE, "14", "28");
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
     private final String apiKey;
 
     public TourService(@Value("${tour.api.key}") String apiKey) {
         this.apiKey = apiKey;
+        var requestFactory = new SimpleClientHttpRequestFactory();
+        requestFactory.setConnectTimeout(Duration.ofSeconds(3));
+        requestFactory.setReadTimeout(Duration.ofSeconds(5));
+        restTemplate = new RestTemplate(requestFactory);
     }
 
     public List<TourResDto> search(String keyword) {
-        URI uri = UriComponentsBuilder.fromUriString(SEARCH_URL)
+        return search(keyword, TOURIST_SPOT_TYPE);
+    }
+
+    public List<TourResDto> searchActivities(String keyword) {
+        return search(keyword, null);
+    }
+
+    private List<TourResDto> search(String keyword, String contentType) {
+        var query = UriComponentsBuilder.fromUriString(SEARCH_URL)
                 .queryParam("serviceKey", "{serviceKey}")
                 .queryParam("MobileOS", "ETC")
                 .queryParam("MobileApp", "AppTest")
                 .queryParam("keyword", "{keyword}")
-                .queryParam("contentTypeId", TOURIST_SPOT_TYPE)
-                .queryParam("_type", "json")
-                .encode()
+                .queryParam("_type", "json");
+        if (contentType == null) {
+            query.queryParam("numOfRows", 24);
+        } else {
+            query.queryParam("contentTypeId", contentType);
+        }
+        Set<String> allowedTypes = contentType == null ? TRAVEL_ACTIVITY_TYPES : Set.of(contentType);
+        URI uri = query.encode()
                 .buildAndExpand(Map.of(
                         "serviceKey", apiKey,
                         "keyword", keyword
@@ -79,7 +100,7 @@ public class TourService {
         for (JsonNode item : items) {
             String contentTypeId = item.path("contenttypeid").asText();
             // The keyword search specification does not guarantee filtering by content type.
-            if (!TOURIST_SPOT_TYPE.equals(contentTypeId)) {
+            if (!allowedTypes.contains(contentTypeId)) {
                 continue;
             }
 

@@ -24,3 +24,37 @@ export const saveLogin = (data) => {
 
   window.dispatchEvent(new Event("authChanged"));
 };
+
+const travelAssistantPath = "/travel-assistant";
+const socialLoginReturnKey = "travel-assistant:login-return";
+
+export function rememberSocialLoginReturn(state) {
+  try {
+    if (state?.returnTo === travelAssistantPath) {
+      const { returnTo, question, sendImmediately } = state;
+      sessionStorage.setItem(socialLoginReturnKey, JSON.stringify({ returnTo, question, sendImmediately }));
+    } else {
+      sessionStorage.removeItem(socialLoginReturnKey);
+    }
+  } catch {
+    // The provider login can still proceed without a saved return path.
+  }
+}
+
+export function redirectAfterLogin(navigate, state) {
+  let returnState = state;
+  try {
+    const savedReturn = sessionStorage.getItem(socialLoginReturnKey);
+    sessionStorage.removeItem(socialLoginReturnKey);
+    if (state === undefined) returnState = JSON.parse(savedReturn);
+  } catch {
+    // Fall back to the original route state or the home page.
+  }
+
+  if (returnState?.returnTo === travelAssistantPath) {
+    const { question, sendImmediately } = returnState;
+    navigate(travelAssistantPath, { replace: true, state: { question, sendImmediately } });
+  } else {
+    navigate("/", { replace: true });
+  }
+}

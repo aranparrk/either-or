@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import TravelAuthLayout, { AuthDivider } from "../components/common/TravelAuthLayout.jsx";
 import AxiosApi from "../api/AxiosApi.jsx";
@@ -12,6 +12,7 @@ import { useSignupField, useNicknameField, availabilityMessage } from "../hooks/
 import ProfileChoice from "../components/common/ProfileChoice.jsx";
 import GoogleButton from "../components/common/GoogleButton.jsx";
 import KakaoButton from "../components/common/KakaoButton.jsx";
+import { rememberSocialLoginReturn } from "../util/auth.jsx";
 
 // 이메일 형식 검증
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -61,6 +62,7 @@ const SignUp = () => {
   const [signupError, setSignupError] = useState("");
 
   const nav = useNavigate();
+  const { state } = useLocation();
 
   const isEmail = EMAIL_REGEX.test(inputEmail);
   const isPwd = PWD_REGEX.test(inputPwd);
@@ -87,7 +89,7 @@ const SignUp = () => {
     try {
       const response = await AxiosApi.memberSignup(inputEmail, inputPwd, inputProfileId, nickname.value.trim());
       if (response.data === true) {
-        nav("/login", { replace: true });
+        nav("/login", { replace: true, state });
       } else {
         setSignupError("회원가입에 실패했습니다. 잠시 후 다시 시도해주세요.");
       }
@@ -103,10 +105,12 @@ const SignUp = () => {
   };
 
   const kakaoSignUp = () => {
+    rememberSocialLoginReturn(state);
     window.location.href = "http://localhost:8080/oauth2/authorization/kakao";
   };
 
   const googleSignUp = () => {
+    rememberSocialLoginReturn(state);
     window.location.href = "http://localhost:8080/oauth2/authorization/google";
   };
 
@@ -205,7 +209,7 @@ const SignUp = () => {
           </>
         )}
 
-        <LoginLink to="/login">이미 계정이 있나요? 로그인</LoginLink>
+        <LoginLink to="/login" state={state}>이미 계정이 있나요? 로그인</LoginLink>
       </SignupForm>
     </TravelAuthLayout>
   );

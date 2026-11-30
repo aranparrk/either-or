@@ -3,6 +3,7 @@ fastapi
 uvicorn[standard]
 pydantic
 pydantic-settings
+openai
 langchain-text-splitters
 langchain-mongodb
 langchain-openai

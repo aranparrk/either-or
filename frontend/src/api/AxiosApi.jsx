@@ -172,6 +172,9 @@ const AxiosApi = {
   searchTourSpots: (keyword) =>
     api.get("/api/tour-spots", { params: { keyword } }),
 
+  askTravelAssistant: (data, signal) =>
+    api.post("/api/travel-assistant/chat", data, { signal }),
+
   // 투표 상세 조회
   pollDetail: async (id) => {
     return await api.get(`/api/votes/${id}`);
@@ -179,6 +182,7 @@ const AxiosApi = {
 
   pollUpdate: (id, data) => api.put(`/api/votes/${id}`, data),
   pollDelete: (id) => api.delete(`/api/votes/${id}`),
+  comparePollDraft: (data) => api.post("/api/votes/compare", data),
 
   // 투표 등록
   pollCreate: async (

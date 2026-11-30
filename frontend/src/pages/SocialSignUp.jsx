@@ -6,7 +6,7 @@ import NicknameField from "../components/signup/NicknameField.jsx";
 import { SignupForm, Title, Label } from "../components/signup/signupStyles.js";
 import { useNicknameField } from "../hooks/useSignupField.js";
 import ProfileChoice from "../components/common/ProfileChoice.jsx";
-import { saveLogin } from "../util/auth.jsx";
+import { redirectAfterLogin, saveLogin } from "../util/auth.jsx";
 import { useNavigate } from "react-router-dom";
 
 const SocialSignUp = () => {
@@ -71,8 +71,7 @@ const SocialSignUp = () => {
 
       setCompleted(true);
 
-      // 메인 페이지로 이동
-      nav("/", { replace: true });
+      redirectAfterLogin(nav);
     } catch (error) {
       console.error("소셜 회원가입 실패:", error);
       setMessage(error.message);
