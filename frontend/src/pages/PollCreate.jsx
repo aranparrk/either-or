@@ -5,7 +5,7 @@ import Button from "../components/common/Button";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import AxiosApi from "../api/AxiosApi";
 import { currentMemberId } from "../api/currentMemberId";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ImageUpload from "../components/common/ImageUpload.jsx";
 import TourOptionField from "../components/poll/TourOptionField.jsx";
 
@@ -205,6 +205,9 @@ function defaultDeadline() {
 const PollCreate = () => {
   const { id } = useParams();
   const isEdit = Boolean(id);
+  const { state } = useLocation();
+  const [suggestedA, suggestedB] = !isEdit && Array.isArray(state?.assistantPlaces)
+    ? state.assistantPlaces : [];
   const [loadedId, setLoadedId] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -216,12 +219,12 @@ const PollCreate = () => {
   const [originalDeadline, setOriginalDeadline] = useState("");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [optionA, setOptionA] = useState("");
-  const [optionB, setOptionB] = useState("");
+  const [optionA, setOptionA] = useState(suggestedA?.title ?? "");
+  const [optionB, setOptionB] = useState(suggestedB?.title ?? "");
   const [isComparing, setIsComparing] = useState(false);
   const [comparison, setComparison] = useState(null);
-  const [tourA, setTourA] = useState(null);
-  const [tourB, setTourB] = useState(null);
+  const [tourA, setTourA] = useState(suggestedA ?? null);
+  const [tourB, setTourB] = useState(suggestedB ?? null);
   const [deadline, setDeadline] = useState(() =>
     isEdit ? "" : defaultDeadline()
   );

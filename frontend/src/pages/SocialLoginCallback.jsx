@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { saveLogin } from "../util/auth.jsx";
+import { redirectAfterLogin, saveLogin } from "../util/auth.jsx";
 
 const SocialLoginCallback = () => {
   const nav = useNavigate();
@@ -55,7 +55,7 @@ const SocialLoginCallback = () => {
         if (!active) return;
 
         saveLogin(data);
-        nav("/", { replace: true });
+        redirectAfterLogin(nav);
       })
       .catch((error) => {
         if (!active) return;

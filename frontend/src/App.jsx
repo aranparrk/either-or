@@ -10,12 +10,14 @@ import PollCreate from "./pages/PollCreate.jsx";
 import MyPage from "./pages/MyPage.jsx";
 import SocialSignUp from "./pages/SocialSignUp.jsx";
 import SocialLoginCallback from "./pages/SocialLoginCallback.jsx";
+import TravelAssistant from "./pages/TravelAssistant.jsx";
 
 function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<PollList />} />
+        <Route path="/travel-assistant" element={<TravelAssistant />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/signup" element={<SignUp />} />

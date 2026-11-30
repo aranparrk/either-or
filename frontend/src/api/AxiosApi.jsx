@@ -172,6 +172,9 @@ const AxiosApi = {
   searchTourSpots: (keyword) =>
     api.get("/api/tour-spots", { params: { keyword } }),
 
+  askTravelAssistant: (data, signal) =>
+    api.post("/api/travel-assistant/chat", data, { signal }),
+
   // 투표 상세 조회
   pollDetail: async (id) => {
     return await api.get(`/api/votes/${id}`);

@@ -4,9 +4,11 @@ from openai import OpenAI
 # 관광 문서 요청 형식과 청킹 함수를 가져옵니다.
 from schemas import CompareRequest, CompareResult, TravelDocument
 from chunker import split_text
+from travel_assistant import router as travel_router
 
 # FastAPI 서버 앱을 만듭니다.
 app = FastAPI(title="양자택일 RAG 서비스")
+app.include_router(travel_router)
 
 
 # 서버가 실행 중인지 확인하는 주소: GET /health

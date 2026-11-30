@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import TravelAuthLayout, { AuthDivider } from "../components/common/TravelAuthLayout.jsx";
 import Button from "../components/common/Button";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import Input from "../components/common/Input";
 import AxiosApi from "../api/AxiosApi";
-import { saveLogin } from "../util/auth";
+import { redirectAfterLogin, rememberSocialLoginReturn, saveLogin } from "../util/auth";
 import GoogleButton from "../components/common/GoogleButton.jsx";
 import KakaoButton from "../components/common/KakaoButton.jsx";
 
@@ -68,14 +68,17 @@ const Login = () => {
   const [loginError, setLoginError] = useState("");
 
   const nav = useNavigate();
+  const { state } = useLocation();
 
   const isValid = inputEmail.trim() !== "" && inputPwd !== "";
 
   const kakaoLogin = () => {
+    rememberSocialLoginReturn(state);
     window.location.href = "http://localhost:8080/oauth2/authorization/kakao";
   };
 
   const googleLogin = () => {
+    rememberSocialLoginReturn(state);
     window.location.href = "http://localhost:8080/oauth2/authorization/google";
   };
 
@@ -100,8 +103,7 @@ const Login = () => {
       }
 
       saveLogin(data);
-
-      nav("/", { replace: true });
+      redirectAfterLogin(nav, state);
     } catch (error) {
       if (error.response?.status === 401) {
         setLoginError("이메일 또는 비밀번호가 올바르지 않습니다.");
@@ -149,7 +151,7 @@ const Login = () => {
         <GoogleButton disabled={isSubmitting} onClick={googleLogin}>
           구글로 로그인
         </GoogleButton>
-        <SignUpLink to="/signup">회원가입으로 이동</SignUpLink>
+        <SignUpLink to="/signup" state={state}>회원가입으로 이동</SignUpLink>
       </Form2>
     </TravelAuthLayout>
   );

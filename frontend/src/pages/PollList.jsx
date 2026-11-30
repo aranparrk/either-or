@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import AxiosApi from "../api/AxiosApi";
 import styled from "styled-components";
 import { Link, useSearchParams } from "react-router-dom";
+import travelAssistantRobot from "../assets/travel-assistant-robot.png";
 import TravelCover from "../components/common/TravelCover.jsx";
 import PollItem from "../components/poll/PollItem";
 
@@ -31,7 +32,7 @@ const PageGrid = styled.div`
 
   @media (max-width: 1000px) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "cover" "polls" "ranking" "destinations";
+    grid-template-areas: "cover" "polls" "ranking" "destinations" "assistant";
   }
 `;
 
@@ -65,6 +66,87 @@ const DestinationsPanel = styled.section`
   @media (max-width: 1000px) {
     grid-area: destinations;
   }
+`;
+
+const TravelAssistantBanner = styled(Link)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 9vw, 126px);
+  align-items: center;
+  gap: 10px;
+  min-height: 116px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid #d5e4d7;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #f4f8ee, #e5f0e4);
+  color: #173c35;
+  text-decoration: none;
+
+  &:hover {
+    border-color: #94b4a1;
+    background: linear-gradient(105deg, #eef5e7, #dcebdd);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #205c50;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1000px) {
+    grid-area: assistant;
+  }
+`;
+
+const TravelAssistantBannerTitle = styled.strong`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+`;
+
+const TravelAssistantBannerDescription = styled.span`
+  display: block;
+  margin-top: 6px;
+  color: #39594b;
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: keep-all;
+`;
+
+const TravelAssistantExample = styled.span`
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid #cbded0;
+  border-radius: 10px;
+  background: #fff;
+  color: #325548;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    right: -4px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid #cbded0;
+    border-right: 1px solid #cbded0;
+    background: #fff;
+    transform: translateY(-50%) rotate(45deg);
+    content: "";
+  }
+`;
+
+const TravelAssistantRobot = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
 `;
 
 const RankingPanel = styled.section`
@@ -700,6 +782,16 @@ const PollList = () => {
               </>
             )}
           </DestinationsPanel>
+          <TravelAssistantBanner to="/travel-assistant">
+            <span>
+              <TravelAssistantBannerTitle>
+                여행 도우미 <span aria-hidden="true">→</span>
+              </TravelAssistantBannerTitle>
+              <TravelAssistantBannerDescription>떠나기 전 도우미에게 물어보세요</TravelAssistantBannerDescription>
+              <TravelAssistantExample>해운대에 걸을 만한 곳 있어?</TravelAssistantExample>
+            </span>
+            <TravelAssistantRobot src={travelAssistantRobot} alt="" width="384" height="351" />
+          </TravelAssistantBanner>
         </Sidebar>
 
         <PollArea aria-label="투표 목록">
