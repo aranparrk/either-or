@@ -14,6 +14,11 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.endpoint.OAuth2AccessTokenResponseClient;
+import org.springframework.security.oauth2.client.endpoint.OAuth2AuthorizationCodeGrantRequest;
+import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
+import org.springframework.security.oauth2.client.userinfo.OAuth2UserService;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
@@ -27,14 +32,16 @@ public class SecurityConfig {
     }
 
     // ==========================================
-    // OAuth2 인증 (카카오, 구글)
+    // 소셜 OAuth2 인증
     // ==========================================
     @Bean
     @Profile("dev")
     @Order(1)
     public SecurityFilterChain oauth2FilterChain(
             HttpSecurity http,
-            OAuth2LoginSuccessHandler successHandler
+            OAuth2LoginSuccessHandler successHandler,
+            OAuth2AccessTokenResponseClient<OAuth2AuthorizationCodeGrantRequest> socialTokenClient,
+            OAuth2UserService<OAuth2UserRequest, OAuth2User> socialUserService
     ) throws Exception {
 
         http
@@ -57,6 +64,8 @@ public class SecurityConfig {
 
                 // OAuth2 로그인 활성화
                 .oauth2Login(oauth -> oauth
+                        .tokenEndpoint(token -> token.accessTokenResponseClient(socialTokenClient))
+                        .userInfoEndpoint(userInfo -> userInfo.userService(socialUserService))
                         .successHandler(successHandler)
                 );
 

@@ -1,5 +1,5 @@
 package com.eitheror.backend.constant;
 
 public enum SocialProvider {
-    KAKAO, GOOGLE
+    KAKAO, GOOGLE, NAVER
 }

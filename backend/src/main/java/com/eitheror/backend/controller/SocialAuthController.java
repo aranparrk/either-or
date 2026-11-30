@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -27,6 +28,15 @@ public class SocialAuthController {
 
     private final SocialAuthService socialAuthService;
     private final AuthService authService;
+    private final ClientRegistrationRepository clientRegistrations;
+
+    @GetMapping("/providers")
+    public SocialProviders getSocialProviders() {
+        return new SocialProviders(clientRegistrations.findByRegistrationId("naver") != null);
+    }
+
+    public record SocialProviders(boolean naver) {
+    }
 
     // 소셜 회원가입 완료
     @Operation(summary = "소셜 회원가입", description = "소셜로 회원가입 합니다")
@@ -46,7 +56,7 @@ public class SocialAuthController {
             );
         }
 
-        // 2. 카카오·구글 인증 후 저장한 가입 대기 정보 조회
+        // 2. 소셜 인증 후 저장한 가입 대기 정보 조회
         PendingSocialSignup pending =
                 (PendingSocialSignup) session.getAttribute(
                         "PENDING_SOCIAL_SIGNUP"
