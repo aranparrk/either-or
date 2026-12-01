@@ -4,6 +4,8 @@
 
 한국관광공사 TourAPI에서 관광지를 검색해 투표를 만들고, 댓글로 의견을 나눌 수 있습니다. 여행지가 아직 정해지지 않았다면 AI 여행 도우미에게 후보를 추천받아 투표를 시작할 수 있습니다.
 
+**배포 주소** · [양자택일 이용하기](https://either-or.duckdns.org/)
+
 ## 주요 기능
 
 - **여행지 투표** — 두 여행지를 선택지로 등록하고, 마감 전까지 투표에 참여하거나 선택을 바꿀 수 있습니다. 진행 중에는 참여자가, 마감 후에는 누구나 결과를 볼 수 있습니다.
@@ -20,9 +22,15 @@
 | 백엔드·DB | Java 21, Spring Boot 4.0.8, Spring Security, Spring Data JPA, MySQL 8.4 |
 | 인증·실시간 통신 | JWT, OAuth 2.0, WebSocket/STOMP |
 | AI·외부 API | Python 3.12, FastAPI, OpenAI API, TourAPI, ImgBB |
-| 실행 환경 | Docker Compose, Nginx |
+| 배포·운영 | AWS, Docker Compose, Nginx, Duck DNS, Let’s Encrypt |
 
-Nginx가 React 화면을 제공하고 API·소셜 로그인·WebSocket 요청을 Spring Boot에 전달합니다. Spring Boot는 MySQL에 데이터를 저장하고, AI 요청은 FastAPI로 전달합니다.
+## 배포 구성
+
+AWS 서버에서 [운영용 Docker Compose 설정](./compose.prod.yml)으로 React·Nginx, Spring Boot, FastAPI, MySQL을 실행합니다.
+
+- **HTTPS** — Duck DNS 도메인으로 접속하면 Nginx가 Let’s Encrypt 인증서로 HTTPS 연결을 처리합니다. 일반 HTTP 접속은 HTTPS로 이동합니다.
+- **요청 처리** — Nginx가 React 빌드를 제공하고 API·소셜 로그인·WebSocket 요청을 Spring Boot로 전달합니다. Spring Boot는 MySQL에 데이터를 저장하고 AI 요청은 FastAPI로 전달합니다.
+- **포트와 데이터** — 운영 설정은 Nginx의 80·443 포트를 공개합니다. MySQL 데이터는 Docker 볼륨에 저장합니다.
 
 ## 로컬 실행
 
@@ -71,11 +79,11 @@ docker compose up --build -d
 
 각 제공자 콘솔에 아래 주소를 등록합니다.
 
-| 제공자 | Docker Compose 로컬 Redirect URI |
-| --- | --- |
-| 카카오 | `http://localhost:8088/login/oauth2/code/kakao` |
-| 구글 | `http://localhost:8088/login/oauth2/code/google` |
-| 네이버 | `http://localhost:8088/login/oauth2/code/naver` |
+| 제공자 | Docker Compose 로컬 Redirect URI | AWS 운영 Redirect URI |
+| --- | --- | --- |
+| 카카오 | `http://localhost:8088/login/oauth2/code/kakao` | `https://either-or.duckdns.org/login/oauth2/code/kakao` |
+| 구글 | `http://localhost:8088/login/oauth2/code/google` | `https://either-or.duckdns.org/login/oauth2/code/google` |
+| 네이버 | `http://localhost:8088/login/oauth2/code/naver` | `https://either-or.duckdns.org/login/oauth2/code/naver` |
 
 </details>
 
@@ -135,6 +143,6 @@ py -3.12 -m venv .venv
 
 | 팀원 | 담당 |
 | --- | --- |
-| [박아란](https://github.com/aranparrk) | 주요 기능 개발·통합, JWT 인증, AI 여행 기능, Docker Compose 구성 |
+| [박아란](https://github.com/aranparrk) | 주요 기능 개발·통합, JWT 인증, AI 여행 기능, Docker Compose 구성, AWS 배포·HTTPS 설정 |
 | [이영채](https://github.com/DDD134-alt) | 서비스 설계, 회원가입·로그인·회원정보 수정·검색 |
 | [이도윤](https://github.com/doyoon61) | 댓글 작성, 마이페이지, 즐겨찾기 및 디자인 논의 |
