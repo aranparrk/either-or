@@ -73,6 +73,7 @@ public class AuthService {
 
         // DTO → Entity (Member 객체 생성)
         Member member = toEntity(dto, email);
+        SignupConsent.record(member, dto.getTermsVersion(), dto.getPrivacyVersion());
 
         // 비밀번호 암호화, 그 후 앞서 생성한 member 객체의 비밀번호 칸에 저장
         member.setPwd(pwdEncoder.encode(dto.getPwd()));

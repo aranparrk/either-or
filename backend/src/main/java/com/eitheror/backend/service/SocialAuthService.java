@@ -39,7 +39,9 @@ public class SocialAuthService {
             SocialProvider provider,
             String providerId,
             Integer profileId,
-            String nickname
+            String nickname,
+            String termsVersion,
+            String privacyVersion
     ) {
 
         // 프로필 선택 확인
@@ -61,6 +63,7 @@ public class SocialAuthService {
         member.setProfileId(profileId);
         member.setNickname(Nicknames.requireValid(nickname));
         member.setAuthority(Authority.ROLE_USER);
+        SignupConsent.record(member, termsVersion, privacyVersion);
 
         // 소셜 전용 회원은 이메일, 비밀번호 없이 저장
         Nicknames.saveMember(memberRepository, member);

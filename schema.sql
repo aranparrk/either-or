@@ -18,6 +18,9 @@ CREATE TABLE member (
     profile_image_id INT NOT NULL DEFAULT 1,
     reg_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     authority VARCHAR(20) NOT NULL DEFAULT 'ROLE_USER',
+    terms_version VARCHAR(32),
+    privacy_version VARCHAR(32),
+    signup_consented_at DATETIME(6),
     CONSTRAINT uk_member_nickname UNIQUE (nickname)
 );
 

@@ -13,4 +13,6 @@ public class SignUpRequestDto {
     private String nickname;
     private String pwd;
     private Integer profileId;
+    private String termsVersion;
+    private String privacyVersion;
 }

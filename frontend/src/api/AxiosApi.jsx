@@ -128,12 +128,13 @@ const AxiosApi = {
     api.get("/api/auth/nickname/exists", { params: { nickname }, signal }),
 
   // 회원가입
-  memberSignup: async (email, pwd, profileId, nickname) => {
+  memberSignup: async (email, pwd, profileId, nickname, agreements) => {
     return await api.post("/api/auth/signup", {
       email,
       pwd,
       profileId,
       nickname,
+      ...agreements,
     });
   },
 

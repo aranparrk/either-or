@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -42,6 +43,15 @@ public class Member {
 
     @Column(name = "reg_date", updatable = false)
     private LocalDateTime regDate;
+
+    @Column(name = "terms_version", length = 32, updatable = false)
+    private String termsVersion;
+
+    @Column(name = "privacy_version", length = 32, updatable = false)
+    private String privacyVersion;
+
+    @Column(name = "signup_consented_at", updatable = false)
+    private Instant signupConsentedAt;
 
     // 사용자에게 ROLE_USER(일반회원) 권한을 주기 위해 authority 추가
     @Enumerated(EnumType.STRING)
