@@ -3,6 +3,7 @@ import TravelAuthLayout from "../components/common/TravelAuthLayout.jsx";
 import Button from "../components/common/Button.jsx";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import NicknameField from "../components/signup/NicknameField.jsx";
+import SignupAgreements from "../components/signup/SignupAgreements.jsx";
 import { SignupForm, Title, Label } from "../components/signup/signupStyles.js";
 import { useNicknameField } from "../hooks/useSignupField.js";
 import ProfileChoice from "../components/common/ProfileChoice.jsx";
@@ -15,10 +16,13 @@ const SocialSignUp = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [message, setMessage] = useState("");
+  const [agreements, setAgreements] = useState({});
 
   const nav = useNavigate();
 
-  const canSubmit = inputProfileId >= 1 && inputProfileId <= 5 && nickname.status === "available";
+  const canSubmit =
+    inputProfileId >= 1 && inputProfileId <= 5 && nickname.status === "available" &&
+    Boolean(agreements.termsVersion && agreements.privacyVersion);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -51,6 +55,7 @@ const SocialSignUp = () => {
         body: JSON.stringify({
           profileId: inputProfileId,
           nickname: nickname.value.trim(),
+          ...agreements,
         }),
       });
 
@@ -89,6 +94,12 @@ const SocialSignUp = () => {
         <ProfileChoice
           onSelect={setInputProfileId}
           selectedId={inputProfileId}
+        />
+
+        <SignupAgreements
+          value={agreements}
+          onChange={setAgreements}
+          disabled={isSubmitting || completed}
         />
 
         <FormFeedback>{message}</FormFeedback>

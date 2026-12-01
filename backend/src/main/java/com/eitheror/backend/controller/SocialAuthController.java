@@ -84,7 +84,9 @@ public class SocialAuthController {
                 pending.provider(),
                 pending.providerId(),
                 dto.profileId(),
-                dto.nickname()
+                dto.nickname(),
+                dto.termsVersion(),
+                dto.privacyVersion()
         );
 
         // 5. 기존 JWT 발급 로직 재사용

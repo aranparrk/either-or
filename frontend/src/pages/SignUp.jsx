@@ -9,6 +9,7 @@ import Button from "../components/common/Button.jsx";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import Input from "../components/common/Input.jsx";
 import NicknameField from "../components/signup/NicknameField.jsx";
+import SignupAgreements from "../components/signup/SignupAgreements.jsx";
 import {
   SignupForm,
   Title,
@@ -74,6 +75,7 @@ const SignUp = () => {
   const [inputPwdConfirm, setInputPwdConfirm] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [signupError, setSignupError] = useState("");
+  const [agreements, setAgreements] = useState({});
 
   const nav = useNavigate();
   const { state } = useLocation();
@@ -91,7 +93,8 @@ const SignUp = () => {
   const isEmailOk = emailStatus === "available";
   const isNicknameOk = nickname.status === "available";
   const isAllValid =
-    isEmailOk && isNicknameOk && isPwd && isPwdConfirm && isProfileId;
+    isEmailOk && isNicknameOk && isPwd && isPwdConfirm && isProfileId &&
+    Boolean(agreements.termsVersion && agreements.privacyVersion);
   const emailMessage =
     inputEmail && !isEmail
       ? "이메일 형식이 올바르지 않습니다."
@@ -112,7 +115,8 @@ const SignUp = () => {
         inputEmail,
         inputPwd,
         inputProfileId,
-        nickname.value.trim()
+        nickname.value.trim(),
+        agreements
       );
       if (response.data === true) {
         nav("/login", { replace: true, state });
@@ -214,6 +218,12 @@ const SignUp = () => {
             <ProfileChoice
               onSelect={selectProfile}
               selectedId={inputProfileId}
+            />
+
+            <SignupAgreements
+              value={agreements}
+              onChange={setAgreements}
+              disabled={isSubmitting}
             />
 
             <FormFeedback>{signupError}</FormFeedback>
