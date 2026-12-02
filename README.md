@@ -133,6 +133,18 @@ py -3.12 -m venv .venv
 
 </details>
 
+### 3. 포트폴리오 샘플 데이터 (선택)
+
+서비스를 실행한 뒤 저장소 루트에서 다음 명령을 실행합니다.
+
+```bash
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE"' < db/seed-portfolio.sql
+```
+
+`[샘플]` 표시가 붙은 여행지 투표 8개(진행 중 5개, 마감 3개)와 선택지 사진, 투표 기록과 댓글을 추가합니다. 마감된 투표의 결과는 로그인 없이 볼 수 있습니다. 명령을 다시 실행해도 같은 샘플을 중복으로 넣지 않습니다.
+
+주간 랭킹에는 실제 랭킹과 동일하게 한국 시간 기준 해당 주의 투표 기록이 표시됩니다. 샘플 투표의 날짜는 처음 적재할 때 정해집니다.
+
 ## 프로젝트 자료
 
 - **소스 코드** — [React](./frontend) · [Spring Boot](./backend) · [FastAPI](./ai-service)

@@ -25,6 +25,13 @@ const Cover = styled.section`
       : "linear-gradient(0deg, rgba(8,34,30,.93), rgba(8,34,30,.2) 64%, transparent)")};
   }
 
+  @media (width > 1000px) and (max-height: 820px) {
+    ${({ $wide }) => $wide && `
+      min-height: clamp(208px, 30dvh, 244px);
+      padding-block: clamp(20px, 3.5dvh, 28px);
+    `}
+  }
+
   @media (max-width: 760px) {
     min-height: ${({ $wide }) => ($wide ? "225px" : "190px")};
     border-radius: 16px;

@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { Outlet, useMatch } from "react-router-dom";
 import styled, { css } from "styled-components";
 import Header from "../components/common/Header";
 import Footer from "../components/common/Footer";
+import BackToTop from "../components/common/BackToTop";
 
 const Container = styled.div`
   display: flex;
@@ -25,14 +27,16 @@ const Main = styled.main`
 
 const MainLayout = () => {
   const isChat = Boolean(useMatch("/travel-assistant"));
+  const mainRef = useRef(null);
 
   return (
     <Container $chat={isChat}>
       <Header />
-      <Main>
+      <Main ref={mainRef} tabIndex={-1}>
         <Outlet />
       </Main>
       <Footer />
+      {!isChat && <BackToTop focusTarget={mainRef} />}
     </Container>
   );
 };

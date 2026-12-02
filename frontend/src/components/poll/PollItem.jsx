@@ -87,7 +87,7 @@ const PollContentLink = styled(Link)`
 `;
 const PollTitleRow = styled.div`
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   min-width: 0;
 `;
@@ -98,9 +98,8 @@ const PollTitle = styled.h3`
   font-weight: 700;
   line-height: 1.35;
   color: #17231d;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 const NewLabel = styled.span`
   flex: none;
