@@ -15,6 +15,10 @@ const PageContainer = styled.div`
   box-sizing: border-box;
   text-align: left;
 
+  @media (width > 1000px) and (max-height: 820px) {
+    padding-top: 22px;
+  }
+
   @media (max-width: 768px) {
     padding: 32px 16px 48px;
   }
@@ -48,13 +52,11 @@ const PollArea = styled.section`
 const Sidebar = styled.aside`
   grid-area: sidebar;
   display: grid;
+  min-width: 0;
   gap: 20px;
 
-  @media (width > 1000px) {
-    position: sticky;
-    top: 20px;
-    max-height: calc(100dvh - 40px);
-    overflow-y: auto;
+  @media (width > 1000px) and (max-height: 820px) {
+    gap: 16px;
   }
 
   @media (max-width: 1000px) {
@@ -185,6 +187,10 @@ const DestinationLink = styled(Link)`
   pointer-events: ${({ $active }) => ($active ? "auto" : "none")};
   transition: opacity 650ms ease-in-out;
 
+  @media (width > 1000px) and (max-height: 820px) {
+    aspect-ratio: 2 / 1;
+  }
+
   &:focus-visible {
     outline: 2px solid #205c50;
     outline-offset: 3px;
@@ -224,9 +230,8 @@ const DestinationName = styled.strong`
   color: #fff;
   font-size: clamp(18px, 2.2vw, 26px);
   line-height: 1.2;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 
 const PanelMessage = styled.p`
@@ -284,6 +289,10 @@ const RankingItem = styled.li`
   gap: 8px;
   padding: 10px 0;
   border-bottom: 1px solid #e5eae7;
+
+  @media (width > 1000px) and (max-height: 820px) {
+    padding-block: 8px;
+  }
 `;
 
 const RankMarker = styled.span`
@@ -314,9 +323,9 @@ const RankingLink = styled(Link)`
 
 const RankingTitle = styled.span`
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 
 const RankingVoteCount = styled.span`
