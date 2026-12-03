@@ -1,6 +1,7 @@
 package com.eitheror.backend.service;
 
 import com.eitheror.backend.dto.PollCreateReqDto;
+import com.eitheror.backend.dto.PollListResDto.ClosedResult;
 import com.eitheror.backend.entity.*;
 import com.eitheror.backend.repository.*;
 import org.junit.jupiter.api.*;
@@ -52,6 +53,7 @@ class PollServiceTests {
         b.setPoll(poll);
         Poll otherPoll = new Poll();
         otherPoll.setPollId(11L);
+        otherPoll.setDeadline(poll.getDeadline());
         PollOption otherOption = new PollOption();
         otherOption.setOptionId(22L);
         otherOption.setContent("Other option");
@@ -70,6 +72,60 @@ class PollServiceTests {
         assertEquals(imageUrl, pair.getFirst().getImageUrl());
         assertEquals("B", pair.getLast().getContent());
         assertNull(pair.getLast().getImageUrl());
+    }
+
+    @Test void listSummarizesOnlyClosedPolls() {
+        LocalDateTime closedAt = LocalDateTime.now().minusMinutes(1);
+        Poll winner = pollWithDeadline(11L, closedAt);
+        Poll tie = pollWithDeadline(12L, closedAt);
+        Poll empty = pollWithDeadline(13L, closedAt);
+        var pollIds = List.of(10L, 11L, 12L, 13L);
+        when(polls.findAll(any(org.springframework.data.domain.Sort.class)))
+                .thenReturn(List.of(poll, winner, tie, empty));
+        var tallies = List.of(
+                tally(10L, 20L, 5), tally(10L, 21L, 1),
+                tally(11L, 30L, 2), tally(11L, 31L, 7),
+                tally(12L, 40L, 3), tally(12L, 41L, 3)
+        );
+        when(votes.countOptionsByPollIds(pollIds)).thenReturn(tallies);
+
+        var cards = service.getPollList();
+
+        assertEquals(6L, cards.get(0).getTotalVotes());
+        assertNull(cards.get(0).getClosedResult());
+        assertEquals(new ClosedResult(31L, 7), cards.get(1).getClosedResult());
+        assertEquals(new ClosedResult(null, 3), cards.get(2).getClosedResult());
+        assertEquals(new ClosedResult(null, 0), cards.get(3).getClosedResult());
+        verify(votes).countOptionsByPollIds(pollIds);
+        verifyNoMoreInteractions(votes);
+    }
+
+    @Test void searchIncludesTheClosedResult() {
+        poll.setDeadline(LocalDateTime.now().minusMinutes(1));
+        when(polls.findByTitleContainingIgnoreCase("Original")).thenReturn(List.of(poll));
+        var tallies = List.of(tally(10L, 20L, 4));
+        when(votes.countOptionsByPollIds(List.of(10L))).thenReturn(tallies);
+
+        var result = service.searchPolls("Original", "TITLE");
+
+        assertEquals(1, result.totalCnt());
+        assertEquals(4L, result.polls().getFirst().getTotalVotes());
+        assertEquals(new ClosedResult(20L, 4), result.polls().getFirst().getClosedResult());
+    }
+
+    private static Poll pollWithDeadline(long pollId, LocalDateTime deadline) {
+        Poll result = new Poll();
+        result.setPollId(pollId);
+        result.setDeadline(deadline);
+        return result;
+    }
+
+    private static VoteRepository.OptionTally tally(long pollId, long optionId, long voteCount) {
+        VoteRepository.OptionTally result = mock(VoteRepository.OptionTally.class);
+        when(result.getPollId()).thenReturn(pollId);
+        when(result.getOptionId()).thenReturn(optionId);
+        when(result.getVoteCount()).thenReturn(voteCount);
+        return result;
     }
 
     @Test void nonAuthorCannotUpdateOrDelete() {

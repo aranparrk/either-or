@@ -22,7 +22,7 @@ export const Title = styled.h1`
   font-size: 30px;
   font-weight: 700;
   line-height: 1.3;
-  color: #252525;
+  color: var(--text-color);
 `;
 
 export const Label = styled.label`
@@ -42,9 +42,9 @@ export const Message = styled.p`
   min-height: 18px;
   text-align: right;
   font-size: 12px;
-  color: ${({ $valid }) => ($valid ? "#2e9e4f" : "#e5484d")};
+  color: ${({ $valid }) => ($valid ? "var(--success-color)" : "var(--danger-color)")};
 
   &[aria-busy="true"] {
-    color: #666;
+    color: var(--muted-text-color);
   }
 `;

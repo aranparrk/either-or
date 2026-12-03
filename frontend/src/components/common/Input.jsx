@@ -5,23 +5,19 @@ const StyledInput = styled.input`
   width: 100%;
   height: 50px;
   padding: 0 16px;
-  background-color: #fff;
-  border: 1px solid #d1d5db;
+  background-color: var(--page-bg);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   font-size: 15px;
-  color: #252525;
+  color: var(--text-color);
   outline: none;
 
-  &::placeholder {
-    color: #9ca3af;
-  }
-
   &:focus {
-    border-color: #373b3e;
+    border-color: var(--focus-color);
   }
 
   &[aria-invalid="true"] {
-    border-color: #bc5555;
+    border-color: var(--danger-color);
   }
 `;
 

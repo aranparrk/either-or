@@ -19,14 +19,14 @@ const Title = styled.h2`
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: 700;
-  color: #222;
+  color: var(--text-color);
 `;
 
 // 설명
 const Description = styled.p`
   margin: 0 0 32px;
   font-size: 14px;
-  color: #888;
+  color: var(--muted-text-color);
 `;
 
 // 메뉴 영역
@@ -45,12 +45,22 @@ const Menu = styled.div`
 // 메뉴 버튼
 const MenuBtn = styled.button`
   padding: 10px 40px;
-  border: 1px solid ${({ $active }) => ($active ? "#36393b" : "#b5b5b5")};
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  background-color: ${({ $active }) => ($active ? "#36393b" : "#fff")};
-  color: ${({ $active }) => ($active ? "#fff" : "#222")};
+  background-color: var(--card-bg);
+  color: var(--text-color);
   font-size: 15px;
   cursor: pointer;
+
+  &:hover {
+    background-color: var(--card-hover-bg);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    background-color: var(--accent-bg);
+    color: #fff;
+  }
 
   @media (max-width: 768px) {
     flex: 1;
@@ -63,8 +73,9 @@ const MenuBtn = styled.button`
 const Content = styled.div`
   min-height: 300px;
   padding: 30px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
+  background-color: var(--card-bg);
 
   @media (max-width: 600px) {
     padding: 18px;
@@ -89,15 +100,15 @@ const ItemList = styled.div`
 const ItemCard = styled(Link)`
   display: block;
   padding: 20px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   text-decoration: none;
-  color: #222;
+  color: var(--text-color);
   transition: 0.2s;
 
   &:hover {
-    border-color: #777;
-    background-color: #fafafa;
+    border-color: var(--control-border);
+    background-color: var(--card-hover-bg);
   }
 `;
 
@@ -112,7 +123,7 @@ const ItemTitle = styled.h4`
 const ItemText = styled.p`
   margin: 0 0 12px;
   font-size: 14px;
-  color: #555;
+  color: var(--muted-text-color);
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -121,14 +132,14 @@ const ItemText = styled.p`
 // 날짜
 const ItemDate = styled.span`
   font-size: 12px;
-  color: #999;
+  color: var(--muted-text-color);
 `;
 
 // 안내 문구
 const EmptyMessage = styled.div`
   padding: 60px 10px;
   text-align: center;
-  color: #999;
+  color: var(--muted-text-color);
   font-size: 14px;
 `;
 
@@ -136,7 +147,7 @@ const EmptyMessage = styled.div`
 const Count = styled.p`
   margin: 0 0 16px;
   font-size: 13px;
-  color: #888;
+  color: var(--muted-text-color);
 `;
 
 // 마이페이지
@@ -277,28 +288,28 @@ const MyPage = () => {
       {/* 메뉴 버튼 */}
       <Menu>
         <MenuBtn
-          $active={activeTab === "info"}
+          aria-pressed={activeTab === "info"}
           onClick={() => setActiveTab("info")}
         >
           회원정보 변경
         </MenuBtn>
 
         <MenuBtn
-          $active={activeTab === "poll"}
+          aria-pressed={activeTab === "poll"}
           onClick={() => setActiveTab("poll")}
         >
           내가 쓴 투표
         </MenuBtn>
 
         <MenuBtn
-          $active={activeTab === "comment"}
+          aria-pressed={activeTab === "comment"}
           onClick={() => setActiveTab("comment")}
         >
           내가 쓴 댓글
         </MenuBtn>
 
         <MenuBtn
-          $active={activeTab === "favorite"}
+          aria-pressed={activeTab === "favorite"}
           onClick={() => setActiveTab("favorite")}
         >
           즐겨찾기
@@ -408,7 +419,7 @@ const MyPage = () => {
                       to={`/votes/${favorite.pollId}`}
                     >
                       <ItemTitle>
-                        <span style={{ color: "#d69b00", marginRight: 7 }}>
+                        <span style={{ color: "var(--favorite-color)", marginRight: 7 }}>
                           ★
                         </span>
                         {favorite.title}

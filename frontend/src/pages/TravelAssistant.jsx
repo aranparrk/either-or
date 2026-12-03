@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import AxiosApi from "../api/AxiosApi";
-import { currentMemberId } from "../api/currentMemberId";
+import { currentMemberId } from "../api/currentMemberId.jsx";
 import travelAssistantRobot from "../assets/travel-assistant-robot.png";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 
@@ -20,7 +20,7 @@ const Page = styled.div`
   width: min(100%, 920px);
   margin: 0 auto;
   padding: clamp(8px, 2dvh, 16px) clamp(12px, 3vw, 24px);
-  color: #22252a;
+  color: var(--text-color);
 `;
 
 const Panel = styled.section`
@@ -29,9 +29,9 @@ const Panel = styled.section`
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e1e3e6;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  background: #fff;
+  background: var(--card-bg);
 `;
 
 const Toolbar = styled.div`
@@ -41,20 +41,20 @@ const Toolbar = styled.div`
   justify-content: flex-end;
   gap: 12px;
   padding: 7px clamp(12px, 3vw, 22px);
-  border-bottom: 1px solid #eceef0;
+  border-bottom: 1px solid var(--border-color);
 `;
 
 const ResetButton = styled.button`
   padding: 5px 10px;
-  border: 1px solid #dcdfe3;
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  background: #fff;
-  color: #333941;
+  background: var(--card-bg);
+  color: var(--text-color);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
 
-  &:hover { background: #f4f5f6; }
+  &:hover { background: var(--subtle-bg); }
 `;
 
 const Conversation = styled.div`
@@ -67,12 +67,12 @@ const Conversation = styled.div`
   overflow-y: auto;
   overscroll-behavior-y: contain;
   padding: clamp(12px, 3vw, 22px);
-  background: #fff;
+  background: var(--card-bg);
 
   > * { flex-shrink: 0; }
 
   &:focus-visible {
-    outline: 2px solid #606974;
+    outline: 2px solid var(--focus-color);
     outline-offset: -2px;
   }
 `;
@@ -91,7 +91,7 @@ const StartMascot = styled.div`
   width: clamp(104px, 20dvh, 144px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #f4f5f6;
+  background: var(--subtle-bg);
 
   img {
     display: block;
@@ -109,16 +109,16 @@ const Examples = styled.div`
 
 const Example = styled.button`
   padding: 8px 11px;
-  border: 1px solid #dcdfe3;
+  border: 1px solid var(--control-border);
   border-radius: 9px;
-  background: #fff;
-  color: #333941;
+  background: var(--card-bg);
+  color: var(--text-color);
   font: inherit;
   font-size: 14px;
   text-align: left;
   cursor: pointer;
 
-  &:hover { background: #f4f5f6; }
+  &:hover { background: var(--subtle-bg); }
 `;
 
 const Message = styled.article`
@@ -131,7 +131,7 @@ const Message = styled.article`
   max-width: ${({ $user }) => ($user ? "85%" : "760px")};
   padding: ${({ $user }) => ($user ? "7px 12px" : "2px 0")};
   border-radius: 12px;
-  background: ${({ $user }) => ($user ? "#f0f1f3" : "transparent")};
+  background: ${({ $user }) => ($user ? "var(--subtle-bg)" : "transparent")};
   font-size: 15px;
   line-height: 1.6;
 `;
@@ -141,9 +141,9 @@ const Avatar = styled.img`
   width: 34px;
   height: 34px;
   padding: 3px;
-  border: 1px solid #e1e3e6;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
-  background: #f4f5f6;
+  background: var(--subtle-bg);
   object-fit: contain;
 `;
 
@@ -166,11 +166,11 @@ const Place = styled.li`
   gap: 10px;
   padding: 5px 0;
 
-  & + & { border-top: 1px solid #eceef0; }
+  & + & { border-top: 1px solid var(--border-color); }
   div { min-width: 0; overflow-wrap: anywhere; }
   p {
     margin: 0;
-    color: #444b54;
+    color: var(--muted-text-color);
     font-size: 14px;
     line-height: 1.45;
   }
@@ -182,8 +182,8 @@ const PickButton = styled(Example)`
   font-size: 13px;
 
   &[aria-pressed="true"] {
-    border-color: #747c86;
-    background: #eaedf0;
+    border-color: var(--accent-color);
+    background: var(--accent-soft-bg);
     font-weight: 700;
   }
 
@@ -194,7 +194,7 @@ const TextAction = styled.button`
   padding: 3px 0;
   border: 0;
   background: transparent;
-  color: #505863;
+  color: var(--muted-text-color);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -204,7 +204,7 @@ const TextAction = styled.button`
 
 const SourceDetails = styled.details`
   margin-top: 4px;
-  color: #505863;
+  color: var(--muted-text-color);
   font-size: 13px;
 
   summary { cursor: pointer; }
@@ -218,7 +218,7 @@ const Composer = styled.form`
   display: grid;
   gap: 6px;
   padding: 8px clamp(12px, 3vw, 22px);
-  border-top: 1px solid #eceef0;
+  border-top: 1px solid var(--border-color);
 
   textarea {
     display: block;
@@ -227,7 +227,7 @@ const Composer = styled.form`
     max-height: 100px;
     padding: 8px 10px;
     resize: vertical;
-    border: 1px solid #d3d6db;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
     color: inherit;
     font: inherit;
@@ -246,7 +246,7 @@ const InputRow = styled.div`
 
 const Count = styled.span`
   justify-self: end;
-  color: #505863;
+  color: var(--muted-text-color);
   font-size: 12px;
 `;
 
@@ -258,8 +258,8 @@ const Picks = styled.div`
   gap: 4px 10px;
   padding: 4px 8px;
   border-radius: 8px;
-  background: #f4f5f6;
-  color: #505863;
+  background: var(--subtle-bg);
+  color: var(--muted-text-color);
   font-size: 13px;
 
   > span { overflow-wrap: anywhere; }
@@ -269,9 +269,9 @@ const Picks = styled.div`
 const Primary = styled.button`
   display: inline-block;
   padding: 9px 11px;
-  border: 1px solid #292e35;
+  border: 1px solid var(--button-bg);
   border-radius: 8px;
-  background: #292e35;
+  background: var(--button-bg);
   color: #fff;
   font: inherit;
   font-size: 14px;
@@ -279,7 +279,7 @@ const Primary = styled.button`
   text-decoration: none;
   cursor: pointer;
 
-  &:hover { background: #11151a; }
+  &:hover { background: var(--button-hover-bg); }
   &:disabled { opacity: 0.6; cursor: default; }
 `;
 

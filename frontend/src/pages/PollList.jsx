@@ -77,19 +77,19 @@ const TravelAssistantBanner = styled(Link)`
   gap: 10px;
   min-height: 116px;
   padding: 12px 14px 12px 18px;
-  border: 1px solid #d5e4d7;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  background: linear-gradient(105deg, #f4f8ee, #e5f0e4);
-  color: #173c35;
+  background: var(--assistant-banner-bg);
+  color: var(--accent-color);
   text-decoration: none;
 
   &:hover {
-    border-color: #94b4a1;
-    background: linear-gradient(105deg, #eef5e7, #dcebdd);
+    border-color: var(--control-border);
+    background: var(--assistant-banner-hover-bg);
   }
 
   &:focus-visible {
-    outline: 2px solid #205c50;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
   }
 
@@ -111,7 +111,7 @@ const TravelAssistantBannerTitle = styled.strong`
 const TravelAssistantBannerDescription = styled.span`
   display: block;
   margin-top: 6px;
-  color: #39594b;
+  color: var(--muted-text-color);
   font-size: 14px;
   line-height: 1.45;
   word-break: keep-all;
@@ -122,10 +122,10 @@ const TravelAssistantExample = styled.span`
   display: inline-block;
   margin-top: 10px;
   padding: 6px 10px;
-  border: 1px solid #cbded0;
+  border: 1px solid var(--control-border);
   border-radius: 10px;
-  background: #fff;
-  color: #325548;
+  background: var(--card-bg);
+  color: var(--text-color);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -137,9 +137,9 @@ const TravelAssistantExample = styled.span`
     right: -4px;
     width: 7px;
     height: 7px;
-    border-top: 1px solid #cbded0;
-    border-right: 1px solid #cbded0;
-    background: #fff;
+    border-top: 1px solid var(--control-border);
+    border-right: 1px solid var(--control-border);
+    background: var(--card-bg);
     transform: translateY(-50%) rotate(45deg);
     content: "";
   }
@@ -161,7 +161,7 @@ const RankingPanel = styled.section`
 
 const PanelTitle = styled.h2`
   margin: 0;
-  color: #173c35;
+  color: var(--text-color);
   font-size: 20px;
   line-height: 1.3;
 `;
@@ -180,7 +180,7 @@ const DestinationLink = styled(Link)`
   overflow: hidden;
   border-radius: 16px;
   isolation: isolate;
-  background: #205c50;
+  background: var(--accent-bg);
   color: #fff;
   text-decoration: none;
   opacity: ${({ $active }) => ($active ? 1 : 0)};
@@ -192,7 +192,7 @@ const DestinationLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid #205c50;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
     z-index: 1;
   }
@@ -236,7 +236,7 @@ const DestinationName = styled.strong`
 
 const PanelMessage = styled.p`
   margin: 10px 0 0;
-  color: #475e54;
+  color: var(--muted-text-color);
   font-size: 14px;
   line-height: 1.5;
 `;
@@ -248,9 +248,9 @@ const EmptyState = styled.div`
   min-height: 72px;
   margin-top: 12px;
   padding: 14px 16px;
-  border: 1px solid #e2ebe5;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: #f6f9f7;
+  background: var(--card-bg);
   box-sizing: border-box;
 `;
 
@@ -261,14 +261,14 @@ const EmptyStateIcon = styled.span`
   height: 36px;
   place-items: center;
   border-radius: 50%;
-  background: #e4f0e9;
-  color: #205c50;
+  background: var(--accent-soft-bg);
+  color: var(--accent-color);
   font-size: 18px;
 `;
 
 const EmptyStateText = styled.p`
   margin: 0;
-  color: #52645b;
+  color: var(--muted-text-color);
   font-size: 13px;
   line-height: 1.55;
 `;
@@ -278,7 +278,7 @@ const RANK_MEDALS = ["🥇", "🥈", "🥉"];
 const RankingList = styled.ol`
   margin: 12px 0 0;
   padding: 0;
-  border-top: 1px solid #cdd8d2;
+  border-top: 1px solid var(--border-color);
   list-style: none;
 `;
 
@@ -288,7 +288,7 @@ const RankingItem = styled.li`
   align-items: baseline;
   gap: 8px;
   padding: 10px 0;
-  border-bottom: 1px solid #e5eae7;
+  border-bottom: 1px solid var(--border-color);
 
   @media (width > 1000px) and (max-height: 820px) {
     padding-block: 8px;
@@ -296,7 +296,7 @@ const RankingItem = styled.li`
 `;
 
 const RankMarker = styled.span`
-  color: #205c50;
+  color: var(--muted-text-color);
   font-size: 16px;
   font-weight: 700;
   text-align: center;
@@ -307,7 +307,7 @@ const RankingLink = styled(Link)`
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  color: #173c35;
+  color: var(--text-color);
   font-size: 16px;
   text-decoration: none;
 
@@ -316,7 +316,7 @@ const RankingLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid #205c50;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
   }
 `;
@@ -330,14 +330,14 @@ const RankingTitle = styled.span`
 
 const RankingVoteCount = styled.span`
   flex-shrink: 0;
-  color: #475e54;
+  color: var(--muted-text-color);
   font-size: 14px;
   white-space: nowrap;
 `;
 
 const SearchMessage = styled.p`
   margin: 24px 0;
-  color: #535d57;
+  color: var(--muted-text-color);
   text-align: center;
 `;
 
@@ -387,19 +387,29 @@ const FilterGroup = styled.div`
 // 필터 버튼
 const FilterButton = styled.button`
   padding: 10px 16px;
-  border: 1px solid ${({ $active }) => ($active ? "#205c50" : "#e0e9e4")};
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  background-color: ${({ $active }) => ($active ? "#205c50" : "#fff")};
-  color: ${({ $active }) => ($active ? "#fff" : "#777")};
+  background-color: var(--card-bg);
+  color: var(--text-color);
   font-size: 13px;
   cursor: pointer;
+
+  &:hover {
+    background-color: var(--card-hover-bg);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    background-color: var(--accent-bg);
+    color: #fff;
+  }
 `;
 
 // 정렬 선택
 const SortControl = styled.div`
   position: relative;
   display: inline-flex;
-  color: #444;
+  color: var(--text-color);
 
   &::after {
     content: "";
@@ -418,35 +428,30 @@ const SortControl = styled.div`
 const SortSelect = styled.select`
   appearance: none;
   padding: 10px 34px 10px 12px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  background-color: #fff;
-  color: #444;
+  background-color: var(--card-bg);
+  color: var(--text-color);
   font-size: 13px;
   cursor: pointer;
 `;
 
 // 상단 필터 버튼
-const SearchFilterButton = styled.button`
+const SearchFilterButton = styled(FilterButton)`
   padding: 8px 25px;
-  border: 1px solid ${({ $active }) => ($active ? "#74afa3" : "#e0e9e4")};
   border-radius: 8px 8px 0 0;
-  background-color: ${({ $active }) => ($active ? "#74afa3" : "#fff")};
-  color: ${({ $active }) => ($active ? "#fff" : "#777")};
-  font-size: 13px;
-  cursor: pointer;
 `;
 
 // 검색 결과 영역
 const SearchResultArea = styled.div`
   margin-bottom: 16px;
-  border-bottom: 2px solid #74afa3;
+  border-bottom: 2px solid var(--accent-bg);
 `;
 
 // 검색 결과 개수
 const SearchResultCnt = styled.p`
   margin: 0 0 10px;
-  color: #173c35;
+  color: var(--text-color);
   font-size: 16px;
   font-weight: 700;
 `;
@@ -469,13 +474,19 @@ function pollRegistrationDate(regDate) {
   return Number.isNaN(date.getTime()) ? null : seoulDate.format(date);
 }
 
+function isPollClosed(poll) {
+  return poll.closedResult === undefined
+    ? new Date(poll.deadline) <= new Date()
+    : poll.closedResult !== null;
+}
+
 const PollList = () => {
   const [polls, setPolls] = useState([]);
   // 로그인한 사용자의 즐겨찾기 투표 ID 목록
   const [favoriteIds, setFavoriteIds] = useState(() => new Set());
   const [favoriteLoadingIds, setFavoriteLoadingIds] = useState(() => new Set());
   const [isLoggedIn] = useState(
-    () => localStorage.getItem("isLogin")?.toUpperCase() === "TRUE",
+    () => localStorage.getItem("isLogin")?.toUpperCase() === "TRUE"
   );
   const [today, setToday] = useState(() => seoulDate.format(new Date()));
   const [ranking, setRanking] = useState(null);
@@ -494,12 +505,9 @@ const PollList = () => {
   useEffect(() => {
     const nextMidnight =
       Date.parse(`${today}T00:00:00+09:00`) + 24 * 60 * 60 * 1000;
-    const timer = window.setTimeout(
-      () => {
-        setToday(seoulDate.format(new Date()));
-      },
-      Math.max(0, nextMidnight - Date.now()),
-    );
+    const timer = window.setTimeout(() => {
+      setToday(seoulDate.format(new Date()));
+    }, Math.max(0, nextMidnight - Date.now()));
 
     return () => window.clearTimeout(timer);
   }, [today]);
@@ -539,7 +547,7 @@ const PollList = () => {
         }
       } catch (error) {
         if (isMounted) {
-          console.error("투표 목록 조회 실패:", error)
+          console.error("투표 목록 조회 실패:", error);
         }
       }
     };
@@ -553,14 +561,14 @@ const PollList = () => {
   // 재검색시 필터 및 정렬 초기화
   useEffect(() => {
     const resetFilter = () => {
-      setSearchFilter("ALL")
+      setSearchFilter("ALL");
       setFilter("all");
-      setSort("latest")
+      setSort("latest");
     };
-    window.addEventListener("resetPollFilter", resetFilter)
+    window.addEventListener("resetPollFilter", resetFilter);
 
     return () => {
-      window.removeEventListener("resetPollFilter", resetFilter)
+      window.removeEventListener("resetPollFilter", resetFilter);
     };
   }, []);
 
@@ -571,7 +579,7 @@ const PollList = () => {
     AxiosApi.myFavoriteList()
       .then((response) => {
         const ids = (response.data ?? []).map((favorite) =>
-          Number(favorite.pollId),
+          Number(favorite.pollId)
         );
         setFavoriteIds(new Set(ids));
       })
@@ -609,7 +617,7 @@ const PollList = () => {
       alert(
         error.response?.status === 401
           ? "로그인이 필요한 기능입니다. 다시 로그인해 주세요."
-          : "즐겨찾기 변경에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+          : "즐겨찾기 변경에 실패했습니다. 잠시 후 다시 시도해 주세요."
       );
     } finally {
       setFavoriteLoadingIds((prev) => {
@@ -662,7 +670,7 @@ const PollList = () => {
 
   const filteredPolls = polls
     .filter((poll) => {
-      const isClosed = new Date(poll.deadline) <= new Date();
+      const isClosed = isPollClosed(poll);
 
       if (filter === "ongoing") {
         return !isClosed;
@@ -693,7 +701,9 @@ const PollList = () => {
               title="다음 여행지는 어디로 갈까요?"
               description="두 여행지를 비교하고, 가고 싶은 곳에 한 표를 남겨보세요."
             >
-              <CreatePollLink to="/votes/new">여행지 투표 만들기</CreatePollLink>
+              <CreatePollLink to="/votes/new">
+                여행지 투표 만들기
+              </CreatePollLink>
             </TravelCover>
           </CoverArea>
         )}
@@ -796,10 +806,19 @@ const PollList = () => {
               <TravelAssistantBannerTitle>
                 여행 도우미 <span aria-hidden="true">→</span>
               </TravelAssistantBannerTitle>
-              <TravelAssistantBannerDescription>떠나기 전 도우미에게 물어보세요</TravelAssistantBannerDescription>
-              <TravelAssistantExample>해운대에 걸을 만한 곳 있어?</TravelAssistantExample>
+              <TravelAssistantBannerDescription>
+                떠나기 전 도우미에게 물어보세요
+              </TravelAssistantBannerDescription>
+              <TravelAssistantExample>
+                해운대에 걸을 만한 곳 있어?
+              </TravelAssistantExample>
             </span>
-            <TravelAssistantRobot src={travelAssistantRobot} alt="" width="384" height="351" />
+            <TravelAssistantRobot
+              src={travelAssistantRobot}
+              alt=""
+              width="384"
+              height="351"
+            />
           </TravelAssistantBanner>
         </Sidebar>
 
@@ -812,54 +831,53 @@ const PollList = () => {
               </SearchResultCnt>
               <SearchFilterBar>
                 <SearchFilterButton
-                  $active={searchFilter === "ALL"}
+                  aria-pressed={searchFilter === "ALL"}
                   onClick={() => setSearchFilter("ALL")}
                 >
                   전체 {searchCnt.totalCnt}
                 </SearchFilterButton>
 
                 <SearchFilterButton
-                  $active={searchFilter === "TITLE"}
+                  aria-pressed={searchFilter === "TITLE"}
                   onClick={() => setSearchFilter("TITLE")}
                 >
                   제목 {searchCnt.titleCnt}
                 </SearchFilterButton>
 
                 <SearchFilterButton
-                  $active={searchFilter === "CONTENT"}
+                  aria-pressed={searchFilter === "CONTENT"}
                   onClick={() => setSearchFilter("CONTENT")}
                 >
                   내용 {searchCnt.contentCnt}
                 </SearchFilterButton>
 
                 <SearchFilterButton
-                  $active={searchFilter === "DESTINATION"}
+                  aria-pressed={searchFilter === "DESTINATION"}
                   onClick={() => setSearchFilter("DESTINATION")}
                 >
                   여행지 {searchCnt.pollOptionCnt}
                 </SearchFilterButton>
-
               </SearchFilterBar>
             </SearchResultArea>
           )}
           <FilterBar>
             <FilterGroup>
               <FilterButton
-                $active={filter === "all"}
+                aria-pressed={filter === "all"}
                 onClick={() => setFilter("all")}
               >
                 전체
               </FilterButton>
 
               <FilterButton
-                $active={filter === "ongoing"}
+                aria-pressed={filter === "ongoing"}
                 onClick={() => setFilter("ongoing")}
               >
                 진행 중
               </FilterButton>
 
               <FilterButton
-                $active={filter === "closed"}
+                aria-pressed={filter === "closed"}
                 onClick={() => setFilter("closed")}
               >
                 마감
@@ -883,6 +901,7 @@ const PollList = () => {
               <PollItem
                 key={poll.pollId}
                 poll={poll}
+                isClosed={isPollClosed(poll)}
                 isNew={pollRegistrationDate(poll.regDate) === today}
                 isFavorite={favoriteIds.has(Number(poll.pollId))}
                 onToggleFavorite={handleToggleFavorite}

@@ -7,7 +7,7 @@ const AuthPage = styled.div`
   box-sizing: border-box;
   width: 100%;
   padding: clamp(24px, 5vw, 64px) 16px;
-  background: #fff;
+  background: var(--page-bg);
 `;
 
 const AuthPanel = styled.div`
@@ -15,9 +15,9 @@ const AuthPanel = styled.div`
   width: 100%;
   max-width: 420px;
   padding: clamp(24px, 5vw, 40px);
-  border: 1px solid #dce7e1;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  background: #fff;
+  background: var(--card-bg);
   box-shadow: 0 8px 28px rgba(22, 66, 58, .06);
 `;
 
@@ -26,7 +26,7 @@ const Divider = styled.div`
   align-items: center;
   gap: 12px;
   margin: 12px 0 4px;
-  color: #666;
+  color: var(--muted-text-color);
   font-size: 13px;
 
   &::before,
@@ -34,7 +34,7 @@ const Divider = styled.div`
     content: "";
     flex: 1;
     height: 1px;
-    background: #e5ebe7;
+    background: var(--border-color);
   }
 `;
 

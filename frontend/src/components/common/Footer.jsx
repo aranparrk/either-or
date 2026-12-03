@@ -5,10 +5,10 @@ const FooterContainer = styled.footer`
   height: 40px;
   display: grid;
   place-items: center;
-  border-top: 1px solid #d1d5db;
-  background-color: white;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--card-bg);
   font-size: 12px;
-  color: #6b7280;
+  color: var(--muted-text-color);
 `;
 
 const Footer = () => {

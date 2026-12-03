@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import AxiosApi from "../api/AxiosApi";
-import { currentMemberId } from "../api/currentMemberId";
+import { currentMemberId } from "../api/currentMemberId.jsx";
 import styled from "styled-components";
 import CommentItem from "../components/comment/CommentItem";
 import Button from "../components/common/Button";
 import FormFeedback from "../components/common/FormFeedback.jsx";
-import { Dialog, DialogActions } from "../components/common/Dialog.js";
+import { Dialog, DialogActions } from "../components/common/Dialog.jsx";
 import { Client } from "@stomp/stompjs";
 
 const PageContainer = styled.div`
@@ -14,7 +14,7 @@ const PageContainer = styled.div`
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 24px 80px;
-  color: #242424;
+  color: var(--text-color);
 
   @media (max-width: 768px) {
     padding: 24px 16px 48px;
@@ -24,15 +24,15 @@ const PageContainer = styled.div`
 const BackLink = styled(Link)`
   display: inline-block;
   padding: 10px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 14px;
-  color: #777;
+  color: var(--muted-text-color);
   text-decoration: none;
 
   &:hover {
-    color: #222;
-    background-color: #f5f6f7;
+    color: var(--text-color);
+    background-color: var(--card-hover-bg);
   }
 `;
 
@@ -40,7 +40,7 @@ const PageFooter = styled.div`
   display: flex;
   justify-content: flex-end;
   padding-top: 24px;
-  border-top: 1px solid #eceef0;
+  border-top: 1px solid var(--border-color);
 `;
 
 const PollHeader = styled.div`
@@ -78,7 +78,7 @@ const PollMeta = styled.div`
   gap: 12px;
   margin-bottom: 16px;
   font-size: 13px;
-  color: #777;
+  color: var(--muted-text-color);
 `;
 
 const StatusBadge = styled.span`
@@ -87,14 +87,14 @@ const StatusBadge = styled.span`
   padding: 5px 10px;
   border-radius: 4px;
   font-size: 12px;
-  background-color: ${({ $closed }) => ($closed ? "#f1f2f4" : "#d9f5e2")};
-  color: ${({ $closed }) => ($closed ? "#59605e" : "#075538")};
+  background-color: ${({ $closed }) => ($closed ? "var(--subtle-bg)" : "var(--success-bg)")};
+  color: ${({ $closed }) => ($closed ? "var(--muted-text-color)" : "var(--success-color)")};
 `;
 
 const PollContent = styled.p`
   margin: 0 0 28px;
   font-size: 15px;
-  color: #666;
+  color: var(--muted-text-color);
   line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -103,7 +103,7 @@ const PollContent = styled.p`
 const VoteSection = styled.section`
   margin-bottom: 40px;
   padding-top: 18px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border-color);
 `;
 
 const SectionTitle = styled.h3`
@@ -125,7 +125,7 @@ const VoteHeading = styled.div`
 `;
 
 const TotalVotes = styled.span`
-  color: #666;
+  color: var(--muted-text-color);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -156,9 +156,9 @@ const OptionCard = styled.div`
   gap: 10px;
   min-width: 0;
   padding: clamp(8px, 2vw, 14px);
-  border: 1px solid ${({ $selected }) => ($selected ? "#205c50" : "#dce7e1")};
+  border: 1px solid ${({ $selected }) => ($selected ? "var(--accent-color)" : "var(--control-border)")};
   border-radius: 6px;
-  background: ${({ $selected }) => ($selected ? "#f0f6f2" : "#fff")};
+  background: ${({ $selected }) => ($selected ? "var(--accent-soft-bg)" : "var(--card-bg)")};
   color: inherit;
   font: inherit;
   text-align: left;
@@ -169,11 +169,11 @@ const OptionCard = styled.div`
   }
 
   &:is(button):hover:not(:disabled) {
-    background: #f6f7f6;
+    background: var(--card-hover-bg);
   }
 
   &:focus-visible {
-    outline: 2px solid #205c50;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
 
@@ -185,8 +185,8 @@ const OptionCard = styled.div`
 const Notice = styled.div`
   margin-top: 16px;
   padding: 20px;
-  background-color: #f1f2f4;
-  color: #777;
+  background-color: var(--subtle-bg);
+  color: var(--muted-text-color);
   font-size: 13px;
   text-align: center;
   line-height: 1.7;
@@ -195,12 +195,12 @@ const Notice = styled.div`
 const CommentSection = styled.section`
   margin-top: 40px;
   padding-top: 28px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border-color);
 `;
 
 const CommentCount = styled.span`
   margin-inline-start: 6px;
-  color: #59605e;
+  color: var(--muted-text-color);
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -210,7 +210,7 @@ const CommentInput = styled.textarea`
   width: 100%;
   min-height: 90px;
   padding: 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--control-border);
   border-radius: 4px;
   font: inherit;
   font-size: 14px;
@@ -218,7 +218,7 @@ const CommentInput = styled.textarea`
   margin-top: 20px;
 
   &:disabled {
-    background-color: #f9f9f9;
+    background-color: var(--disabled-bg);
   }
 `;
 
@@ -244,23 +244,23 @@ const AuthorButton = styled.button`
   gap: 6px;
   min-height: 36px;
   padding: 8px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #fff;
-  color: #666;
+  background: var(--card-bg);
+  color: var(--muted-text-color);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 
   &:hover:not(:disabled) {
-    background: ${({ $danger }) => ($danger ? "#fff5f5" : "#f5f6f7")};
-    border-color: ${({ $danger }) => ($danger ? "#f0caca" : "#cbd0d6")};
-    color: ${({ $danger }) => ($danger ? "#b93d3d" : "#242424")};
+    background: ${({ $danger }) => ($danger ? "var(--danger-bg)" : "var(--card-hover-bg)")};
+    border-color: ${({ $danger }) => ($danger ? "var(--danger-border)" : "var(--control-border)")};
+    color: ${({ $danger }) => ($danger ? "var(--danger-color)" : "var(--text-color)")};
   }
 
   &:focus-visible {
-    outline: 2px solid #76879b;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
   }
 
@@ -364,8 +364,8 @@ const WinnerBadge = styled.span`
   margin-left: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  background-color: #e8edf3;
-  color: #35455a;
+  background-color: var(--subtle-bg);
+  color: var(--text-color);
   font-size: 12px;
   font-weight: 600;
   vertical-align: middle;

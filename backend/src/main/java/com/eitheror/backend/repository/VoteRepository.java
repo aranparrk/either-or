@@ -31,6 +31,20 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
     long countByPoll_PollIdAndPollOption_OptionId(
             Long pollId, Long optionId);
 
+    @Query("""
+        SELECT v.poll.pollId AS pollId, v.pollOption.optionId AS optionId, COUNT(v) AS voteCount
+        FROM Vote v
+        WHERE v.poll.pollId IN :pollIds
+        GROUP BY v.poll.pollId, v.pollOption.optionId
+        """)
+    List<OptionTally> countOptionsByPollIds(@Param("pollIds") List<Long> pollIds);
+
+    interface OptionTally {
+        Long getPollId();
+        Long getOptionId();
+        long getVoteCount();
+    }
+
     // 회원 탈퇴시 회원이 참여한 모든 투표, 회원이 작성한 게시글에 참여된 모든 투표 삭제
     @Modifying
     @Query("""

@@ -4,9 +4,9 @@ const AgreementFields = styled.fieldset`
   min-width: 0;
   margin: 12px 0 0;
   padding: 10px 12px;
-  border: 1px solid #dce7e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: #252525;
+  color: var(--text-color);
   font-size: 14px;
 
   legend {
@@ -27,7 +27,7 @@ const AgreementFields = styled.fieldset`
     width: 16px;
     height: 16px;
     margin: 2px 0 0;
-    accent-color: #30363d;
+    accent-color: var(--accent-bg);
   }
 
   > div + div {
@@ -37,13 +37,13 @@ const AgreementFields = styled.fieldset`
   summary {
     width: fit-content;
     padding: 4px 0;
-    color: #535d57;
+    color: var(--muted-text-color);
     font-size: 13px;
     cursor: pointer;
   }
 
   summary:focus-visible {
-    outline: 2px solid #76879b;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
 

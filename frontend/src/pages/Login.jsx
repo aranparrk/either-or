@@ -44,7 +44,7 @@ const Title = styled.h1`
   font-size: 30px;
   font-weight: 700;
   line-height: 1.3;
-  color: #252525;
+  color: var(--text-color);
 `;
 
 const Label = styled.label`
@@ -60,7 +60,7 @@ const SignUpLink = styled(Link)`
   text-align: center;
   text-decoration: none;
   font-size: 14px;
-  color: #555;
+  color: var(--muted-text-color);
 
   &:hover {
     text-decoration: underline;

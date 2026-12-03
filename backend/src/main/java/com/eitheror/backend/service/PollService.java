@@ -43,11 +43,16 @@ public class PollService {
     // 투표 목록 조회
     @Transactional(readOnly = true)
     public List<PollListResDto> getPollList() {
+        LocalDateTime now = LocalDateTime.now();
 
         List<Poll> polls = pollRepository.findAll(
                 Sort.by(Sort.Direction.DESC, "regDate")
         );
 
+        return toCardDtos(polls, now);
+    }
+
+    private List<PollListResDto> toCardDtos(List<Poll> polls, LocalDateTime now) {
         if (polls.isEmpty()) {
             return List.of();
         }
@@ -61,15 +66,37 @@ public class PollService {
                                 Collectors.mapping(PollService::toOptionDto, Collectors.toList())
                         ));
 
-        List<PollListResDto> pollListResDtos = new ArrayList<>();
+        Map<Long, List<VoteRepository.OptionTally>> talliesByPollId =
+                voteRepository.countOptionsByPollIds(pollIds).stream()
+                        .collect(Collectors.groupingBy(VoteRepository.OptionTally::getPollId));
 
-        for (Poll poll : polls) {
-            PollListResDto dto = toDto(poll);
-            dto.setOptions(optionsByPollId.getOrDefault(poll.getPollId(), List.of()));
-            pollListResDtos.add(dto);
+        return polls.stream().map(poll -> {
+            Long pollId = poll.getPollId();
+            List<VoteRepository.OptionTally> tallies = talliesByPollId.getOrDefault(pollId, List.of());
+            long totalVotes = tallies.stream().mapToLong(VoteRepository.OptionTally::getVoteCount).sum();
+
+            PollListResDto dto = toDto(poll, totalVotes);
+            dto.setOptions(optionsByPollId.getOrDefault(pollId, List.of()));
+            if (!poll.getDeadline().isAfter(now)) {
+                dto.setClosedResult(summarizeClosedResult(tallies));
+            }
+            return dto;
+        }).toList();
+    }
+
+    private static PollListResDto.ClosedResult summarizeClosedResult(List<VoteRepository.OptionTally> tallies) {
+        long topVoteCount = 0;
+        Long winningOptionId = null;
+        for (VoteRepository.OptionTally tally : tallies) {
+            long count = tally.getVoteCount();
+            if (count > topVoteCount) {
+                topVoteCount = count;
+                winningOptionId = tally.getOptionId();
+            } else if (count == topVoteCount) {
+                winningOptionId = null;
+            }
         }
-
-        return pollListResDtos;
+        return new PollListResDto.ClosedResult(winningOptionId, topVoteCount);
     }
 
     // ====================================
@@ -90,7 +117,7 @@ public class PollService {
         for (Poll poll : polls) {
 
             // 기존 DTO 변환 메서드 사용
-            result.add(toDto(poll));
+            result.add(toDto(poll, voteRepository.countByPoll_PollId(poll.getPollId())));
         }
 
         return result;
@@ -405,7 +432,7 @@ public class PollService {
     }
 
     // 목록 조회 DTO 변환
-    private PollListResDto toDto(Poll poll) {
+    private static PollListResDto toDto(Poll poll, long totalVotes) {
 
         PollListResDto pollListResDto = new PollListResDto();
 
@@ -415,10 +442,7 @@ public class PollService {
         pollListResDto.setDeadline(poll.getDeadline());
         pollListResDto.setContentImage(poll.getContentImage());
 
-        // 투표 참여자 수 추가
-        pollListResDto.setTotalVotes(
-                voteRepository.countByPoll_PollId(poll.getPollId())
-        );
+        pollListResDto.setTotalVotes(totalVotes);
 
         return pollListResDto;
     }
@@ -505,6 +529,7 @@ public class PollService {
     // 메인페이지에서 투표 제목 + 내용 + 선택지 통합 검색
     @Transactional(readOnly = true)
     public PollSearchResDto searchPolls(String keyword, String filter) {
+        LocalDateTime now = LocalDateTime.now();
 
         // 검색어가 공란이면 검색하지 않음
         if (keyword == null || keyword.isBlank()) {
@@ -556,42 +581,13 @@ public class PollService {
             default -> throw new IllegalArgumentException("잘못된 검색 필터입니다.");
         };
 
-        // 검색된 게시글 ID 추출
-        List<Long> pollIds = polls.stream()
-                .map(Poll::getPollId)
-                .toList();
-
-        // 검색된 선택지를 게시글 ID별로 분류
-        Map<Long, List<PollOptionResDto>> optionsByPollId =
-                pollIds.isEmpty()
-                        ? Map.of()
-                        : pollOptionRepository
-                        .findByPoll_PollIdInOrderByOptionIdAsc(pollIds)
-                        .stream()
-                        .collect(Collectors.groupingBy(
-                                option -> option.getPoll().getPollId(),
-                                Collectors.mapping(
-                                        PollService::toOptionDto,
-                                        Collectors.toList()
-                                )
-                        ));
-
-        // 투표 목록 → DTO
-        List<PollListResDto> result = new ArrayList<>();
-        for (Poll poll : polls) {
-            PollListResDto dto = toDto(poll);
-            dto.setOptions(optionsByPollId.getOrDefault(poll.getPollId(), List.of())
-            );
-            result.add(dto);
-        }
-
         // 검색 결과 개수와 게시글 목록 반환
         return new PollSearchResDto(
                 totalSearch.size(),
                 titleSearch.size(),
                 contentSearch.size(),
                 pollOptionSearch.size(),
-                result
+                toCardDtos(polls, now)
         );
     }
 }

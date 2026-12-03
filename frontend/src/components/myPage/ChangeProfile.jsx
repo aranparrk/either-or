@@ -34,14 +34,14 @@ const PreviewArea = styled.div`
     text-align: center;
     margin-bottom: 24px;
     font-size: 20px;
-    color: #333;
+    color: var(--text-color);
   }
 `;
 
 const PreviewImage = styled.img`
   width: 150px;
   height: 150px;
-  border: 3px solid #d0d0d0;
+  border: 3px solid var(--border-color);
   border-radius: 50%;
   object-fit: cover;
 `;
@@ -62,7 +62,7 @@ const ProfileBtn = styled.img`
   cursor: pointer;
 
   border: 3px solid
-    ${({ $active }) => ($active ? "#4b4f52" : "transparent")};
+    ${({ $active }) => ($active ? "var(--accent-color)" : "transparent")};
 
   transition: transform 0.2s, border 0.2s;
 
@@ -78,10 +78,10 @@ const UploadBtn = styled.label`
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 3px solid #808080;
+  border: 3px solid var(--muted-text-color);
   border-radius: 10px;
   font-size: 32px;
-  color: #808080;
+  color: var(--muted-text-color);
   cursor: pointer;
 `;
 

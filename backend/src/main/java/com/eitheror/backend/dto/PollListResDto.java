@@ -20,4 +20,8 @@ public class PollListResDto {
     private String contentImage;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private List<PollOptionResDto> options;
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    private ClosedResult closedResult;
+
+    public record ClosedResult(Long winningOptionId, long topVoteCount) {}
 }

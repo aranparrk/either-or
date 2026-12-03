@@ -16,12 +16,12 @@ import {
   Label,
   Field,
   Message,
-} from "../components/signup/signupStyles.js";
+} from "../components/signup/signupStyles.jsx";
 import {
   useSignupField,
   useNicknameField,
   availabilityMessage,
-} from "../hooks/useSignupField.js";
+} from "../hooks/useSignupField.jsx";
 import ProfileChoice from "../components/common/ProfileChoice.jsx";
 import GoogleButton from "../components/common/GoogleButton.jsx";
 import KakaoButton from "../components/common/KakaoButton.jsx";
@@ -39,18 +39,18 @@ const BackButton = styled.button`
   padding: 8px;
   border: none;
   background: transparent;
-  color: #666;
+  color: var(--muted-text-color);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
 
   &:hover {
-    color: #252525;
+    color: var(--text-color);
     text-decoration: underline;
   }
 
   &:focus-visible {
-    outline: 2px solid #76879b;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
 `;
@@ -59,7 +59,7 @@ const LoginLink = styled(Link)`
   margin-top: 16px;
   text-align: center;
   font-size: 13px;
-  color: #666;
+  color: var(--muted-text-color);
   text-underline-offset: 3px;
 `;
 

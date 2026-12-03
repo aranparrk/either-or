@@ -3,11 +3,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import ProfileIcon from "./ProfileIcon.jsx";
 import AxiosApi from "../../api/AxiosApi.jsx";
+import useTheme from "../../hooks/useTheme.jsx";
 
 const HeaderContainer = styled.header`
   width: 100%;
-  background-color: #fff;
-  border-bottom: 1px solid #dce7e1;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
 `;
 
 const HeaderInner = styled.div`
@@ -17,7 +18,7 @@ const HeaderInner = styled.div`
   padding: 0 clamp(24px, 3vw, 44px);
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, min(36%, 400px)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(36%, 400px)) minmax(max-content, 1fr);
   align-items: center;
   gap: 12px;
 
@@ -48,7 +49,7 @@ const Logo = styled(Link)`
   gap: 8px;
   font-size: clamp(16px, 4vw, 20px);
   font-weight: 700;
-  color: #174c42;
+  color: var(--accent-color);
   text-decoration: none;
   white-space: nowrap;
 
@@ -60,7 +61,7 @@ const Logo = styled(Link)`
 
 const MenuLink = styled(Link)`
   font-size: 14px;
-  color: #333;
+  color: var(--text-color);
   text-decoration: none;
   white-space: nowrap;
 
@@ -70,9 +71,9 @@ const MenuLink = styled(Link)`
 `;
 
 const Tagline = styled.span`
-  border-left: 1px solid #a1afa9;
+  border-left: 1px solid var(--control-border);
   padding-left: 14px;
-  color: #34423d;
+  color: var(--muted-text-color);
   font-size: 13px;
   white-space: nowrap;
 
@@ -107,10 +108,11 @@ const SearchInput = styled.input`
   flex: 1;
   width: 0;
   min-width: 0;
+  background-color: var(--page-bg);
   padding: 9px 12px;
-  border: 1px solid #cdded5;
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  color: #173c35;
+  color: var(--text-color);
   font: inherit;
   font-size: 14px;
 `;
@@ -119,7 +121,7 @@ const SearchButton = styled.button`
   padding: 8px 12px;
   border: 0;
   border-radius: 8px;
-  background: #205c50;
+  background: var(--accent-bg);
   color: #fff;
   font: inherit;
   font-size: 14px;
@@ -127,7 +129,7 @@ const SearchButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: #174c42;
+    background: var(--accent-hover-bg);
   }
 `;
 
@@ -139,13 +141,49 @@ const RightMenu = styled.nav`
   flex-shrink: 0;
   align-items: center;
   gap: clamp(8px, 2vw, 16px);
+
+  @media (max-width: 768px) {
+    margin-inline-start: auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+`;
+
+const ThemeToggle = styled.button`
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--accent-color);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    background: var(--accent-soft-bg);
+    border-color: var(--accent-color);
+  }
+
+  &:hover {
+    border-color: var(--accent-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
 `;
 
 const Greeting = styled.span`
   display: flex;
   min-width: 0;
   max-width: 120px;
-  color: #174c42;
+  color: var(--accent-color);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -162,7 +200,7 @@ const LogoutButton = styled.button`
   background: none;
   padding: 0;
   font-size: 14px;
-  color: #333;
+  color: var(--text-color);
   white-space: nowrap;
   cursor: pointer;
 
@@ -172,36 +210,40 @@ const LogoutButton = styled.button`
 `;
 
 const Header = () => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
   const nav = useNavigate();
   const location = useLocation();
-  const searchQuery = location.pathname === "/"
-    ? new URLSearchParams(location.search).get("q") ?? ""
-    : "";
+  const searchQuery =
+    location.pathname === "/"
+      ? new URLSearchParams(location.search).get("q") ?? ""
+      : "";
 
   const onSearch = (event) => {
     event.preventDefault();
     const query = new FormData(event.currentTarget).get("q").trim();
-    window.dispatchEvent(new Event("resetPollFilter"))
+    window.dispatchEvent(new Event("resetPollFilter"));
 
     if (!query) {
-    nav("/");
-    return;
+      nav("/");
+      return;
     }
-    nav({ pathname: "/", search: new URLSearchParams({ q: query }).toString() });
+    nav({
+      pathname: "/",
+      search: new URLSearchParams({ q: query }).toString(),
+    });
   };
 
   // 페이지 이동 시 변경된 로그인 정보를 반영
   const [isLogin, setIsLogin] = useState(false);
   const [nickname, setNickname] = useState("");
 
-  const [profileId, setProfileId] = useState(
-      localStorage.getItem("profileId")
-  );
+  const [profileId, setProfileId] = useState(localStorage.getItem("profileId"));
 
   const [imageUrl, setImageUrl] = useState(
-      localStorage.getItem("imageUrl") || ""
+    localStorage.getItem("imageUrl") || ""
   );
-
 
   useEffect(() => {
     let nicknameRequest;
@@ -262,7 +304,7 @@ const Header = () => {
       localStorage.removeItem("imageUrl");
 
       // 로그아웃 상태 변경 알림
-      window.dispatchEvent(new Event("authChanged"))
+      window.dispatchEvent(new Event("authChanged"));
 
       nav("/login", { replace: true });
     }
@@ -291,13 +333,10 @@ const Header = () => {
           <SearchButton type="submit">검색</SearchButton>
         </HeaderSearch>
 
-        <RightMenu aria-label="계정">
+        <RightMenu aria-label="계정 및 화면 설정">
           {isLogin ? (
             <>
-              <ProfileIcon
-                profileId={profileId}
-                imageUrl={imageUrl}
-              />
+              <ProfileIcon profileId={profileId} imageUrl={imageUrl} />
               {nickname && (
                 <Greeting title={`${nickname}님`}>
                   <GreetingName>{nickname}</GreetingName>님
@@ -314,6 +353,15 @@ const Header = () => {
               <MenuLink to="/signup">회원가입</MenuLink>
             </>
           )}
+          <ThemeToggle
+            type="button"
+            aria-label="다크 모드"
+            aria-pressed={isDark}
+            title={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
+            onClick={toggleTheme}
+          >
+            <span aria-hidden="true">{isDark ? "☀" : "☾"}</span>
+          </ThemeToggle>
         </RightMenu>
       </HeaderInner>
     </HeaderContainer>

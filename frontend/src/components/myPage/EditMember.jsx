@@ -25,7 +25,7 @@ const SectionTitle = styled.h3`
   margin: 0 0 24px;
   text-align: center;
   font-size: 20px;
-  color: #333;
+  color: var(--text-color);
 `;
 
 const EditMember = () => {

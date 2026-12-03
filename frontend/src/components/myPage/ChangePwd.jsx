@@ -6,7 +6,7 @@ const Title = styled.h3`
   text-align: center;
   margin-bottom: 24px;
   font-size: 20px;
-  color: #333;
+  color: var(--text-color);
 `;
 
 // 입력칸 영역
@@ -23,7 +23,7 @@ const InputLabel = styled.label`
   margin-bottom: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #444;
+  color: var(--text-color);
 `;
 
 const Message = styled.p`
@@ -32,7 +32,7 @@ const Message = styled.p`
   line-height: 16px;
   text-align: right;
   font-size: 12px;
-  color: ${({ $valid }) => ($valid ? "#2e9e4f" : "#e5484d")};
+  color: ${({ $valid }) => ($valid ? "var(--success-color)" : "var(--danger-color)")};
 `;
 
 // 비밀번호 변경
