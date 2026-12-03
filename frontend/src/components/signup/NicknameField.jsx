@@ -1,5 +1,5 @@
 import Input from "../common/Input.jsx";
-import { Field, Label, Message } from "./signupStyles.js";
+import { Field, Label, Message } from "./signupStyles.jsx";
 
 export default function NicknameField({ id, field, disabled }) {
   const messageId = id + "-message";

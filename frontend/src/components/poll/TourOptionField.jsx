@@ -59,19 +59,19 @@ const SelectSpot = styled.button`
   text-align: left;
   font: inherit;
   color: inherit;
-  background: #fafafa;
-  border: 1px solid #e9e9e9;
+  background: var(--card-bg);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   cursor: pointer;
 
   &:hover, &:focus-visible {
-    border-color: #76879b;
+    border-color: var(--focus-color);
   }
 `;
 
 const SpotAddress = styled.small`
   display: block;
-  color: #555;
+  color: var(--muted-text-color);
   margin-top: 4px;
 `;
 
@@ -90,7 +90,7 @@ const SpotImage = styled.img`
 
 const Status = styled.p`
   margin: 0;
-  color: #555;
+  color: var(--muted-text-color);
   font-size: 14px;
 
   &:empty {

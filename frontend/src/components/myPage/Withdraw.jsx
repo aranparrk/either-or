@@ -9,12 +9,12 @@ const ActionButton = styled.button`
   margin-left: auto;
   border: 0;
   background: transparent;
-  color: #777;
+  color: var(--muted-text-color);
   font-size: 14px;
   cursor: pointer;
 
   &:hover {
-    color: #242424;
+    color: var(--text-color);
   }
 `;
 
@@ -22,10 +22,10 @@ const ConfirmDialog = styled.dialog`
   box-sizing: border-box;
   width: min(420px, calc(100% - 32px));
   padding: 24px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 14px;
-  color: #242424;
-  background: #fff;
+  color: var(--text-color);
+  background: var(--card-bg);
   box-shadow: 0 16px 48px rgba(0, 0, 0, .16);
 
   &::backdrop {
@@ -39,7 +39,7 @@ const ConfirmDialog = styled.dialog`
 
   h2 + p {
     margin: 0;
-    color: #555;
+    color: var(--muted-text-color);
     font-size: 14px;
     line-height: 1.6;
   }
@@ -53,19 +53,19 @@ const Actions = styled.div`
 
   button {
     padding: 9px 14px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--control-border);
     border-radius: 8px;
-    background: #fff;
-    color: #242424;
+    background: var(--card-bg);
+    color: var(--text-color);
     font: inherit;
     font-size: 14px;
     cursor: pointer;
   }
 
   button:last-child {
-    border-color: #a32b2b;
-    background: #a32b2b;
-    color: #fff;
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-color);
   }
 
   button:disabled {

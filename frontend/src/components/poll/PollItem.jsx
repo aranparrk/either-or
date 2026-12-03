@@ -6,13 +6,13 @@ const PollCard = styled.article`
   flex-direction: column;
   min-width: 0;
   padding: 14px clamp(12px, 2vw, 18px) 16px;
-  border: 1px solid #cdd8d2;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  background: #fff;
+  background: var(--card-bg);
   color: inherit;
   transition: background 0.2s;
   &:hover {
-    background: #f6f7f6;
+    background: var(--card-hover-bg);
   }
 `;
 const StatusBadge = styled.span`
@@ -22,8 +22,8 @@ const StatusBadge = styled.span`
   border-radius: 4px;
   font-size: 12px;
   font-weight: 700;
-  background: ${({ $closed }) => ($closed ? "#f1f2f4" : "#d9f5e2")};
-  color: ${({ $closed }) => ($closed ? "#59605e" : "#075538")};
+  background: ${({ $closed }) => ($closed ? "var(--subtle-bg)" : "var(--success-bg)")};
+  color: ${({ $closed }) => ($closed ? "var(--muted-text-color)" : "var(--success-color)")};
 `;
 const CardHeader = styled.div`
   display: flex;
@@ -39,7 +39,7 @@ const HeaderActions = styled.div`
 const VoteCount = styled.span`
   font-size: 13px;
   font-weight: 500;
-  color: #535d57;
+  color: var(--muted-text-color);
   white-space: nowrap;
 `;
 const FavoriteButton = styled.button`
@@ -50,19 +50,21 @@ const FavoriteButton = styled.button`
   min-width: 32px;
   min-height: 30px;
   padding: 3px 6px;
-  border: 1px solid ${({ $active }) => ($active ? "#e5b93f" : "#dce4df")};
+  border: 1px solid var(--control-border);
   border-radius: 7px;
-  background: ${({ $active }) => ($active ? "#fff8df" : "#fff")};
-  color: ${({ $active }) => ($active ? "#d69b00" : "#78847d")};
+  background: var(--card-bg);
+  color: var(--muted-text-color);
   cursor: pointer;
   font-size: 19px;
   line-height: 1;
-  &:hover {
-    background: #fff8df;
-    color: #d69b00;
+  &[aria-pressed="true"],
+  &:hover:not(:disabled) {
+    border-color: var(--favorite-border);
+    background: var(--favorite-bg);
+    color: var(--favorite-color);
   }
   &:focus-visible {
-    outline: 2px solid #086646;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
   &:disabled {
@@ -81,7 +83,7 @@ const PollContentLink = styled(Link)`
   color: inherit;
   text-decoration: none;
   &:focus-visible {
-    outline: 2px solid #086646;
+    outline: 2px solid var(--focus-color);
     outline-offset: 3px;
   }
 `;
@@ -97,13 +99,13 @@ const PollTitle = styled.h3`
   font-size: clamp(17px, 2.2vw, 20px);
   font-weight: 700;
   line-height: 1.35;
-  color: #17231d;
+  color: var(--text-color);
   word-break: keep-all;
   overflow-wrap: anywhere;
 `;
 const NewLabel = styled.span`
   flex: none;
-  color: #b42318;
+  color: var(--danger-color);
   font-size: 11px;
   font-weight: 700;
 `;
@@ -125,8 +127,8 @@ const OptionMedia = styled.div`
   padding: 4px 6px;
   overflow: hidden;
   border-radius: 6px;
-  background: #eef4f0;
-  color: #4e6359;
+  background: var(--subtle-bg);
+  color: var(--muted-text-color);
   font-size: 13px;
 `;
 const OptionImage = styled.img`
@@ -135,6 +137,22 @@ const OptionImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+`;
+const WinnerBadge = styled.span`
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  max-width: calc(100% - 12px);
+  padding: 3px 7px;
+  border: 1px solid var(--favorite-border);
+  border-radius: 5px;
+  background: var(--favorite-bg);
+  color: var(--favorite-color);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 const ImagePlaceholder = styled.span`
   align-self: center;
@@ -167,18 +185,27 @@ const CardFooter = styled.div`
 `;
 const Deadline = styled.span`
   font-size: 13px;
-  color: #535d57;
+  color: var(--muted-text-color);
+`;
+const ResultNote = styled.span`
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--subtle-bg);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 600;
 `;
 
 const PollItem = ({
   poll,
+  isClosed,
   isNew,
   isFavorite = false,
   onToggleFavorite,
   favoriteLoading = false,
   isLoggedIn = false,
 }) => {
-  const isClosed = new Date(poll.deadline) <= new Date();
+  const result = isClosed ? poll.closedResult : null;
 
   const handleFavoriteClick = (event) => {
     event.preventDefault();
@@ -199,15 +226,14 @@ const PollItem = ({
           </VoteCount>
           <FavoriteButton
             type="button"
-            $active={isFavorite}
             aria-label={isFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가"}
             aria-pressed={isFavorite}
             title={
               !isLoggedIn
                 ? "로그인 후 즐겨찾기를 사용할 수 있습니다."
                 : isFavorite
-                  ? "즐겨찾기 해제"
-                  : "즐겨찾기"
+                ? "즐겨찾기 해제"
+                : "즐겨찾기"
             }
             onClick={handleFavoriteClick}
             disabled={favoriteLoading}
@@ -243,6 +269,11 @@ const PollItem = ({
                     <OptionLetter $second={index === 1}>{label}</OptionLetter>
                     {option?.content && ` ${option.content}`}
                   </OptionLabel>
+                  {result?.winningOptionId != null && result.winningOptionId === option?.optionId && (
+                    <WinnerBadge>
+                      최다 득표 · {result.topVoteCount.toLocaleString("ko-KR")}표
+                    </WinnerBadge>
+                  )}
                 </OptionMedia>
               );
             })}
@@ -254,6 +285,13 @@ const PollItem = ({
         <Deadline>
           마감일: {new Date(poll.deadline).toLocaleString("ko-KR")}
         </Deadline>
+        {result && result.winningOptionId == null && (
+          <ResultNote>
+            {result.topVoteCount === 0
+              ? "투표 없음"
+              : `동률 · 각 ${result.topVoteCount.toLocaleString("ko-KR")}표`}
+          </ResultNote>
+        )}
       </CardFooter>
     </PollCard>
   );

@@ -13,8 +13,8 @@ const Button = styled.button`
   padding: 0;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: #fff;
-  color: #4a4a4a;
+  background: var(--card-bg);
+  color: var(--text-color);
   cursor: pointer;
 
   &::before,
@@ -38,7 +38,7 @@ const Button = styled.button`
   }
 
   &:hover {
-    background: #f5f5f5;
+    background: var(--card-hover-bg);
   }
 
   &:focus-visible {

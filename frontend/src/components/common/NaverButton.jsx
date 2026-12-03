@@ -22,7 +22,7 @@ const StyledButton = styled.button`
     cursor: pointer;
 
     &:focus-visible {
-      outline: 3px solid #1f1f1f;
+      outline: 3px solid var(--focus-color);
       outline-offset: 3px;
     }
 

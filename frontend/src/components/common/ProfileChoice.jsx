@@ -28,7 +28,7 @@ const ProfileImage = styled.img`
   cursor: pointer;
 
   border: 3px solid
-    ${({ $selected }) => ($selected ? "#4b4f52" : "transparent")};
+    ${({ $selected }) => ($selected ? "var(--accent-color)" : "transparent")};
 
   transition: transform 0.2s, border 0.2s;
 

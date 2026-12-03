@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 import { redirectAfterLogin, saveLogin } from "../util/auth.jsx";
+
+const LoginLink = styled(Link)`
+  color: var(--accent-color);
+`;
 
 const SocialLoginCallback = () => {
   const nav = useNavigate();
@@ -72,7 +77,7 @@ const SocialLoginCallback = () => {
   return (
     <div>
       <p role="status">{message}</p>
-      {failed && <Link to="/login">로그인 화면으로</Link>}
+      {failed && <LoginLink to="/login">로그인 화면으로</LoginLink>}
     </div>
   );
 };

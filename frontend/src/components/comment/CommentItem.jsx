@@ -1,13 +1,13 @@
 import { useId, useRef, useState } from "react";
 import styled from "styled-components";
 import AxiosApi from "../../api/AxiosApi";
-import { currentMemberId } from "../../api/currentMemberId";
-import { Dialog, DialogActions } from "../common/Dialog.js";
+import { currentMemberId } from "../../api/currentMemberId.jsx";
+import { Dialog, DialogActions } from "../common/Dialog.jsx";
 import FormFeedback from "../common/FormFeedback.jsx";
 
 const Item = styled.div`
   padding: 20px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
 `;
 
 const Writer = styled.div`
@@ -32,7 +32,7 @@ const Content = styled.p`
 
 const DateText = styled.span`
   font-size: 12px;
-  color: #888;
+  color: var(--muted-text-color);
 `;
 
 const Actions = styled.div`
@@ -47,25 +47,25 @@ const ActionButton = styled.button`
   border: 0;
   background: transparent;
   padding: 4px 0;
-  color: #777;
+  color: var(--muted-text-color);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
   transition: color 0.15s ease;
 
   &:hover:not(:disabled) {
-    color: ${({ $danger }) => ($danger ? "#b42318" : "#242424")};
+    color: ${({ $danger }) => ($danger ? "var(--danger-color)" : "var(--text-color)")};
   }
 
   &:focus-visible {
-    color: #242424;
-    outline: 2px solid #777;
+    color: var(--text-color);
+    outline: 2px solid var(--focus-color);
     outline-offset: 4px;
     border-radius: 2px;
   }
 
   &:disabled {
-    color: #aaa;
+    color: var(--disabled-color);
     cursor: wait;
   }
 `;
@@ -77,20 +77,20 @@ const EditInput = styled.textarea`
   min-height: 80px;
   margin: 8px 0;
   padding: 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   font: inherit;
   font-size: 14px;
   resize: vertical;
 
   &:focus {
-    outline: 2px solid #777;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
 `;
 
 const ErrorText = styled.p`
-  color: #b42318;
+  color: var(--danger-color);
   font-size: 13px;
 `;
 
@@ -186,7 +186,7 @@ const CommentItem = ({ comment, onDeleted, onUpdated }) => {
                   setErrorMessage("");
                   setIsEditing(true);
                 }}>수정</ActionButton>
-                <span aria-hidden="true" style={{ color: "#ccc", alignSelf: "center" }}>·</span>
+                <span aria-hidden="true" style={{ color: "var(--control-border)", alignSelf: "center" }}>·</span>
                 <ActionButton $danger type="button" disabled={isDeleting} onClick={() => {
                   setDeleteError("");
                   deleteDialogRef.current?.showModal();

@@ -4,7 +4,7 @@ import Input from "../components/common/Input";
 import Button from "../components/common/Button";
 import FormFeedback from "../components/common/FormFeedback.jsx";
 import AxiosApi from "../api/AxiosApi";
-import { currentMemberId } from "../api/currentMemberId";
+import { currentMemberId } from "../api/currentMemberId.jsx";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ImageUpload from "../components/common/ImageUpload.jsx";
 import TourOptionField from "../components/poll/TourOptionField.jsx";
@@ -29,7 +29,7 @@ const Title = styled.h2`
 
 const Description = styled.p`
   margin: 0;
-  color: ${({ $highlighted }) => ($highlighted ? "#a32b2b" : "#666")};
+  color: ${({ $highlighted }) => ($highlighted ? "var(--danger-color)" : "var(--muted-text-color)")};
   font-size: 14px;
   font-weight: ${({ $highlighted }) => ($highlighted ? 600 : 400)};
 `;
@@ -100,27 +100,27 @@ const ComparisonActions = styled.div`
 const ComparisonButton = styled.button`
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid #cdded5;
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  background: #fff;
-  color: #205c50;
+  background: var(--card-bg);
+  color: var(--accent-color);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 
   &:enabled:hover {
-    background: #f3f8f5;
+    background: var(--card-hover-bg);
   }
 
   &:focus-visible {
-    outline: 2px solid #205c50;
+    outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
 
   &:disabled {
-    border-color: #e5e7eb;
-    color: #737b83;
+    border-color: var(--border-color);
+    color: var(--disabled-color);
     cursor: not-allowed;
   }
 `;
@@ -129,10 +129,10 @@ const ComparisonResult = styled.p`
   box-sizing: border-box;
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid #dce9e4;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: #f7faf8;
-  color: #293b36;
+  background: var(--subtle-bg);
+  color: var(--text-color);
   font-size: 14px;
   line-height: 1.65;
   white-space: pre-wrap;
@@ -144,8 +144,7 @@ const StyledTextarea = styled.textarea`
   width: 100%;
   min-height: 88px;
   padding: 12px 16px;
-  background-color: #fff;
-  border: 1px solid #e9e9e9;
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   font: inherit;
   font-size: 15px;
@@ -153,14 +152,14 @@ const StyledTextarea = styled.textarea`
 
   &:focus {
     outline: none;
-    border-color: #999;
+    border-color: var(--focus-color);
   }
 `;
 
 const CoverDetails = styled.details`
   summary {
     width: fit-content;
-    color: #205c50;
+    color: var(--accent-color);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -192,7 +191,7 @@ const ButtonRow = styled.div`
   justify-content: flex-end;
   gap: 12px;
   padding-top: 16px;
-  border-top: 1px solid #e9e9e9;
+  border-top: 1px solid var(--border-color);
 `;
 
 function defaultDeadline() {

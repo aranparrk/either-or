@@ -29,7 +29,7 @@ const StyledButton = styled.button`
     }
 
     &:focus-visible {
-      outline: 3px solid #191919;
+      outline: 3px solid var(--focus-color);
       outline-offset: 3px;
     }
 

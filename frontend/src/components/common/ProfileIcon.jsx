@@ -20,7 +20,7 @@ const ProfileStyled = styled.img`
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--control-border);
 `;
 
 // 로그인 상태 헤더에 회원 프로필 띄우기

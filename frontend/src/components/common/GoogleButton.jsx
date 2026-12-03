@@ -10,10 +10,10 @@ const StyledButton = styled.button`
     height: 48px;
     margin-top: 0;
     padding: 0 16px;
-    border: 1px solid #747775;
+    border: 1px solid var(--control-border);
     border-radius: 8px;
-    background-color: #fff;
-    color: #1f1f1f;
+    background-color: var(--card-bg);
+    color: var(--text-color);
     font-family: inherit;
     font-size: 15px;
     font-weight: 500;
@@ -21,11 +21,11 @@ const StyledButton = styled.button`
     transition: background-color 0.2s;
 
     &:hover:not(:disabled) {
-      background-color: #f2f2f2;
+      background-color: var(--card-hover-bg);
     }
 
     &:active:not(:disabled) {
-      background-color: #e8e8e8;
+      background-color: var(--subtle-bg);
     }
 
     &:focus-visible {

@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 const Message = styled.p`
   margin: 8px 0;
-  color: ${({ $error }) => ($error ? "#a32b2b" : "#205c50")};
+  color: ${({ $error }) => ($error ? "var(--danger-color)" : "var(--accent-color)")};
   font-size: 14px;
   line-height: 1.45;
 `;

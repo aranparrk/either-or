@@ -24,9 +24,9 @@ const StyledBtn = styled.button`
   box-sizing: border-box;
   height: 44px;
   border: 1px solid transparent;
-  background-color: #e9eaec;
+  background-color: var(--disabled-bg);
   border-radius: 9px;
-  color: #969ba1;
+  color: var(--disabled-color);
   font-size: 14px;
   font-weight: 600;
   font-family: inherit;
@@ -40,24 +40,24 @@ const StyledBtn = styled.button`
   ${({ $enabled }) =>
     $enabled &&
     css`
-      background-color: #30363d;
+      background-color: var(--button-bg);
       color: #fff;
       cursor: pointer;
 
       &:hover {
-        background-color: #454d56;
+        background-color: var(--button-hover-bg);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         transform: translateY(-1px);
       }
 
       &:active {
-        background-color: #252a30;
+        background-color: var(--button-active-bg);
         transform: translateY(0);
         box-shadow: none;
       }
 
       &:focus-visible {
-        outline: 2px solid #76879b;
+        outline: 2px solid var(--focus-color);
         outline-offset: 3px;
       }
     `}

@@ -1,3 +1,67 @@
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --text-color: #212121;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f6f7f6;
+  --muted-text-color: #535d57;
+  --subtle-bg: #f1f2f4;
+  --border-color: #dce7e1;
+  --control-border: #bfcac5;
+  --accent-color: #174c42;
+  --accent-bg: #205c50;
+  --accent-hover-bg: #174c42;
+  --accent-soft-bg: #e4f0e9;
+  --focus-color: #476c8b;
+  --button-bg: #30363d;
+  --button-hover-bg: #454d56;
+  --button-active-bg: #252a30;
+  --disabled-bg: #e9eaec;
+  --disabled-color: #626a71;
+  --success-bg: #d9f5e2;
+  --success-color: #075538;
+  --danger-bg: #fff5f5;
+  --danger-border: #f0caca;
+  --danger-color: #a32b2b;
+  --favorite-bg: #fff8df;
+  --favorite-border: #e5b93f;
+  --favorite-color: #835900;
+  --assistant-banner-bg: linear-gradient(105deg, #f4f8ee, #e5f0e4);
+  --assistant-banner-hover-bg: linear-gradient(105deg, #eef5e7, #dcebdd);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #15191c;
+  --text-color: #edf0f2;
+  --card-bg: #22282d;
+  --card-hover-bg: #2a3238;
+  --muted-text-color: #aab7bf;
+  --subtle-bg: #2c353b;
+  --border-color: #414f56;
+  --control-border: #687880;
+  --accent-color: #a0ddcc;
+  --accent-bg: #236759;
+  --accent-hover-bg: #2b7565;
+  --accent-soft-bg: #243d37;
+  --focus-color: #96c9f3;
+  --button-bg: #42545b;
+  --button-hover-bg: #4e636a;
+  --button-active-bg: #35464c;
+  --disabled-bg: #333d43;
+  --disabled-color: #a1adb4;
+  --success-bg: #1c3c32;
+  --success-color: #9ce3bb;
+  --danger-bg: #41292d;
+  --danger-border: #965e65;
+  --danger-color: #ffb4b6;
+  --favorite-bg: #3c3018;
+  --favorite-border: #a98742;
+  --favorite-color: #f4cc62;
+  --assistant-banner-bg: linear-gradient(105deg, #263831, #223129);
+  --assistant-banner-hover-bg: linear-gradient(105deg, #30463d, #293a30);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -12,8 +76,22 @@ body,
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #212121;
+  background-color: var(--page-bg);
+  color: var(--text-color);
+}
+
+textarea {
+  background-color: var(--page-bg);
+  color: var(--text-color);
+}
+
+::placeholder {
+  color: var(--muted-text-color);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline-color: var(--focus-color);
 }
 
 #root {

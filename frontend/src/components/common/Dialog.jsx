@@ -4,10 +4,10 @@ export const Dialog = styled.dialog`
   width: min(420px, calc(100% - 32px));
   box-sizing: border-box;
   padding: 24px;
-  border: 1px solid #dce7e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #fff;
-  color: #242424;
+  background: var(--card-bg);
+  color: var(--text-color);
 
   &::backdrop {
     background: rgb(0 0 0 / 40%);
@@ -20,7 +20,7 @@ export const Dialog = styled.dialog`
 
   h2 + p {
     margin: 0;
-    color: #535d57;
+    color: var(--muted-text-color);
     font-size: 14px;
     line-height: 1.6;
   }
