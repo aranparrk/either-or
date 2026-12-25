@@ -43,8 +43,8 @@ def compare_options(request: CompareRequest):
     """
     with OpenAI() as client:
         response = client.responses.parse(
-            model="gpt-5-mini",
-            reasoning={"effort": "minimal"},
+            model="gpt-6.1-terra",
+            reasoning={"effort": "none"},
             input=prompt,
             instructions=(
                 "투표 제목의 기준에 맞춰 선택지별 핵심 특징을 각각 1~3개 작성해. "
