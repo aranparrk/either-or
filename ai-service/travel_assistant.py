@@ -72,8 +72,8 @@ def ask_model(request: BaseModel, instructions: str, result_type: type[BaseModel
     try:
         with OpenAI(api_key=api_key, timeout=25, max_retries=0) as client:
             response = client.responses.parse(
-                model="gpt-5-mini",
-                reasoning={"effort": "minimal"},
+                model="gpt-6.1-terra",
+                reasoning={"effort": "none"},
                 store=False,
                 input=json.dumps(request.model_dump(), ensure_ascii=False),
                 instructions=instructions,

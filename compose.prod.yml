@@ -2,6 +2,7 @@
 services:
   mysql:
     image: mysql:8.4
+    command: ["--default-time-zone=+09:00"] # 투표 시각(reg_date)을 한국 시간으로 기록
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: either_or
@@ -28,6 +29,7 @@ services:
     env_file:
       - .env
     environment:
+      TZ: Asia/Seoul # 작성 시각과 투표 마감을 한국 시간으로 처리
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/either_or
       SPRING_DATASOURCE_USERNAME: either_or
       AI_SERVICE_URL: http://ai-service:8000
